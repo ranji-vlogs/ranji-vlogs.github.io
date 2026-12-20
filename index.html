@@ -214,21 +214,26 @@ ul { padding: 0; list-style: none; }
   gap: clamp(20px, 3.2vh, 40px);
   padding: calc(var(--header-h) + 24px) var(--gutter) 48px;
   text-align: center;
+  perspective: 1200px;
+  perspective-origin: 50% 36%;
 }
 .collage {
   position: relative;
   width: min(640px, 92vw, 74vh);
   aspect-ratio: 10 / 7;
+  /* each piece sits at its own height (--z) above the desk; the script leans the whole stack */
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
 }
-.collage > * { position: absolute; transform: rotate(var(--rot, 0deg)); }
+.collage > * { position: absolute; transform: translateZ(calc(var(--z, 0px) * var(--lift, 1))) rotate(var(--rot, 0deg)); }
 .c-rose { left: 3%; top: 13%; width: 50%; height: 66%; background: var(--rose); --rot: -8deg; }
-.c-leaf { right: 1%; top: 5%; width: 43%; height: 60%; background: var(--leaf); --rot: 9deg; }
+.c-leaf { right: 1%; top: 5%; width: 43%; height: 60%; background: var(--leaf); --rot: 9deg; --z: 12px; }
 .c-rose .postmark { position: absolute; left: 5%; top: 24%; width: 42%; transform: rotate(-9deg); }
 .c-leaf .postmark { position: absolute; right: 7%; top: 9%; width: 50%; transform: rotate(6deg); }
-.c-pass { left: -1%; top: 49%; width: 102%; --rot: -3deg; }
-.c-polaroid { left: 29%; top: 0; width: 42%; --rot: 3deg; }
-.c-tape { left: 42%; top: -3%; width: 17%; height: 6.5%; --rot: -5deg; }
-.c-stamp { left: 9%; top: -2%; width: 19%; --rot: -9deg; }
+.c-pass { left: -1%; top: 49%; width: 102%; --rot: -3deg; --z: 34px; }
+.c-polaroid { left: 29%; top: 0; width: 42%; --rot: 3deg; --z: 58px; }
+.c-tape { left: 42%; top: -3%; width: 17%; height: 6.5%; --rot: -5deg; --z: 62px; }
+.c-stamp { left: 9%; top: -2%; width: 19%; --rot: -9deg; --z: 84px; }
 
 .hero-kicker { font-size: var(--t-sub); line-height: 1.1; font-stretch: 84%; }
 .hero h1 { font-size: var(--t-name); line-height: .95; text-transform: uppercase; letter-spacing: -.005em; margin-top: .08em; }
@@ -288,35 +293,82 @@ ul { padding: 0; list-style: none; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(12px, 2vw, 24px);
   align-items: start;
+  perspective: 1400px;
 }
+.papers > *, .note { transform: rotate(var(--rot, 0deg)); }
 .id-card {
   grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: clamp(84px, 26%, 132px) 1fr;
-  gap: clamp(12px, 2vw, 22px);
   padding: clamp(14px, 2vw, 22px);
   background: #FCFAF4;
   border-radius: 10px;
-  transform: rotate(-2.5deg);
   box-shadow: 0 14px 26px -14px rgba(27, 9, 21, .7);
   position: relative;
+  /* turns over on its long axis to show the numbers on the back */
+  --rot: -2.5deg;
+  transform: rotate(var(--rot)) rotateY(var(--flip, 0deg));
+  transform-style: preserve-3d;
+  transition: transform .7s cubic-bezier(.16, 1, .3, 1);
 }
-.id-card > img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; border-radius: 4px; }
+.id-card.flipped { --flip: 180deg; }
+.id-face {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  /* belt and braces for renderers that ignore backface-visibility: the side turning away is switched off as it passes edge-on */
+  visibility: hidden;
+  transition: visibility 0s .09s;
+}
+.id-card:not(.flipped) .id-front, .id-card.flipped .id-back { visibility: visible; transition-delay: 0s; }
+.id-front {
+  display: grid;
+  grid-template-columns: clamp(84px, 26%, 132px) 1fr;
+  gap: clamp(12px, 2vw, 22px);
+  transform: translateZ(.5px);
+}
+.id-back {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  padding: inherit;
+  background: inherit;
+  border-radius: inherit;
+  transform: rotateY(180deg) translateZ(.5px);
+}
+.id-asof { margin-top: .8em; font-size: .75rem; opacity: .68; }
+.flip-btn {
+  display: none;
+  margin-top: .6em;
+  padding: 6px 0 2px;
+  font: inherit;
+  font-size: .6875rem;
+  font-weight: 600;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  cursor: pointer;
+}
+html.js .flip-btn { display: inline-block; }
+.flip-btn:hover { color: var(--air-blue); }
+.id-front > img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; border-radius: 4px; }
 .id-title { font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1; margin-bottom: .45em; }
 .id-card dl { display: grid; grid-template-columns: auto 1fr; gap: .15em .9em; font-size: .875rem; line-height: 1.35; }
 .id-card dt { font-size: .6875rem; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; opacity: .68; padding-top: .22em; }
 .id-card .postmark { position: absolute; right: -2%; top: -22%; width: clamp(70px, 21%, 100px); transform: rotate(12deg); }
 .papers figcaption { font-stretch: 84%; font-style: italic; font-size: 1.125rem; }
-.p-tilt-l { transform: rotate(-4deg); }
-.p-tilt-r { transform: rotate(3.5deg); margin-top: 12%; }
-.papers .pass { grid-column: 1 / -1; transform: rotate(1.5deg); margin-top: -4%; }
+.p-tilt-l { --rot: -4deg; }
+.p-tilt-r { --rot: 3.5deg; margin-top: 12%; }
+.papers .pass { grid-column: 1 / -1; --rot: 1.5deg; margin-top: -4%; }
 
 .note {
   padding: clamp(20px, 3.4vw, 44px);
   background: var(--air);
   border: 11px solid transparent;
   border-image: repeating-linear-gradient(-45deg, var(--air-red) 0 10px, var(--air) 10px 20px, var(--air-blue) 20px 30px, var(--air) 30px 40px) 11;
-  transform: rotate(1deg);
+  --rot: 1deg;
   box-shadow: 0 18px 30px -18px rgba(27, 9, 21, .75);
 }
 .note .serif-pair { font-size: clamp(2.25rem, 1.3rem + 2.8vw, 3.5rem); margin-bottom: .45em; }
@@ -334,8 +386,14 @@ ul { padding: 0; list-style: none; }
   margin-bottom: clamp(28px, 5vw, 72px);
 }
 .flank { position: absolute; top: 50%; width: clamp(84px, 11vw, 168px); }
-.flank-l { left: clamp(8px, 6vw, 110px); transform: translateY(-58%) rotate(-11deg); }
-.flank-r { right: clamp(8px, 6vw, 110px); transform: translateY(-40%) rotate(9deg); }
+/* --p runs 0 to 1 as the heading scrolls into view (1 without the script) */
+.flank-l { left: clamp(8px, 6vw, 110px); transform: perspective(900px) translate3d(0, -58%, calc((1 - var(--p, 1)) * -420px)) rotate(calc(-11deg - (1 - var(--p, 1)) * 18deg)); }
+.flank-r { right: clamp(8px, 6vw, 110px); transform: perspective(900px) translate3d(0, -40%, calc((1 - var(--p, 1)) * -420px)) rotate(calc(9deg + (1 - var(--p, 1)) * 18deg)); }
+.rise .giant {
+  transform-origin: 50% 100%;
+  transform: perspective(900px) rotateX(calc((1 - var(--p, 1)) * 64deg));
+  opacity: calc(.2 + var(--p, 1) * .8);
+}
 
 .pillars { display: grid; gap: 16px; max-width: 1400px; margin-inline: auto; }
 .pillar {
@@ -347,10 +405,23 @@ ul { padding: 0; list-style: none; }
   background: var(--night);
   border: 1px solid var(--line);
   border-radius: 14px;
+  /* --cover runs 0 to 1 as the next card slides over this one */
+  position: relative;
+  transform-origin: 50% 0;
+  transform: perspective(1400px) translateZ(calc(var(--cover, 0) * -110px)) rotateX(calc(var(--cover, 0) * -2.5deg));
+}
+.pillar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #000;
+  opacity: calc(var(--cover, 0) * .5);
+  pointer-events: none;
 }
 .pillar h3 { font-size: var(--t-title); line-height: 1.02; max-width: 9em; }
 .pillar p { max-width: 31em; margin-block: 1.1em 1.5em; }
-.fan { display: flex; justify-content: center; padding-block: 3% 5%; }
+.fan { display: flex; justify-content: center; padding-block: 3% 5%; perspective: 900px; }
 .fan a {
   flex: 0 1 31%;
   margin-inline: -1.5%;
@@ -358,13 +429,13 @@ ul { padding: 0; list-style: none; }
   overflow: hidden;
   border: 3px solid #FCFAF4;
   box-shadow: 0 18px 32px -14px rgba(0, 0, 0, .75);
-  transform: translateY(var(--y, 0)) rotate(var(--rot, 0deg));
-  transition: transform .25s ease;
+  transform: translateY(var(--y, 0)) translateZ(var(--z, 0px)) rotate(var(--rot, 0deg)) rotateY(var(--turn, 0deg));
+  transition: transform .5s cubic-bezier(.16, 1, .3, 1);
 }
-.fan a:nth-child(1) { --rot: -6deg; --y: 4%; }
-.fan a:nth-child(2) { --rot: 1.5deg; --y: -4%; z-index: 1; }
-.fan a:nth-child(3) { --rot: 7deg; --y: 5%; }
-.fan a:hover, .fan a:focus-visible { transform: translateY(-6%) rotate(0deg); z-index: 2; }
+.fan a:nth-child(1) { --rot: -6deg; --y: 4%; --turn: 16deg; }
+.fan a:nth-child(2) { --rot: 1.5deg; --y: -4%; --z: 30px; z-index: 1; }
+.fan a:nth-child(3) { --rot: 7deg; --y: 5%; --turn: -16deg; }
+.fan a:hover, .fan a:focus-visible { transform: translateY(-6%) translateZ(80px); z-index: 2; }
 .fan img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
 
 /* ---------- fresh uploads ---------- */
@@ -398,6 +469,7 @@ ul { padding: 0; list-style: none; }
   margin-inline: calc(var(--gutter) * -1);
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
+  position: relative;
 }
 .strip li { flex: 0 0 clamp(170px, 19vw, 250px); scroll-snap-align: start; scroll-margin-left: var(--gutter); }
 .strip a { display: block; text-decoration: none; }
@@ -434,7 +506,25 @@ ul { padding: 0; list-style: none; }
   gap: clamp(8px, 1.4vw, 18px);
   margin-block: clamp(24px, 4vw, 52px);
 }
-.insta-grid a { display: block; border-radius: 8px; overflow: hidden; }
+.insta-grid a {
+  position: relative;
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+  /* --tx and --ty follow the pointer across the cover, -1 to 1 */
+  transform: perspective(700px) rotateX(calc(var(--ty, 0) * 9deg)) rotateY(calc(var(--tx, 0) * -9deg));
+  transition: transform .25s ease-out;
+}
+.insta-grid a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at calc(50% + var(--tx, 0) * 50%) calc(50% + var(--ty, 0) * 50%), rgba(255, 255, 255, .38), rgba(255, 255, 255, 0) 60%);
+  opacity: 0;
+  transition: opacity .25s ease-out;
+  pointer-events: none;
+}
+@media (hover: hover) { .insta-grid a:hover::after { opacity: 1; } }
 .insta-grid img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; transition: transform .3s ease; }
 .insta-grid a:hover img { transform: scale(1.04); }
 
@@ -479,35 +569,60 @@ ul { padding: 0; list-style: none; }
   .board, .pillar, .collab-grid { grid-template-columns: minmax(0, 1fr); }
   .flank { display: none; }
   .fan { padding-block: 6% 4%; }
-  .note { transform: none; }
+  .note { --rot: 0deg; }
 }
 @media (max-width: 560px) {
   .facts { grid-template-columns: minmax(0, 1fr); }
   .insta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .brand .label span { display: none; }
   .id-card dl { font-size: .8125rem; }
+  /* pieces nearer the camera render larger, so the collage needs more margin on a phone */
+  .collage { width: min(86vw, 74vh); }
   .c-stamp { left: 1%; top: -7%; width: 27%; }
   .stamp-face small { display: none; }
   .statement { line-height: 1.28; }
 }
 
-/* ---------- motion: one page-load moment, the collage landing on the desk ---------- */
+/* ---------- motion: paper with real height above the desk ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .strip { scroll-behavior: smooth; }
+  /* page load: each piece of the collage drops from the camera onto the desk */
   .collage > * {
-    animation: land .7s cubic-bezier(.2, .8, .2, 1) both;
+    animation: land .85s cubic-bezier(.16, 1, .3, 1) backwards;
     animation-delay: calc(var(--d, 0) * 95ms + 120ms);
   }
   .hero-text { animation: rise .7s ease-out .95s both; }
   @keyframes land {
-    from { opacity: 0; transform: translateY(-34px) rotate(calc(var(--rot, 0deg) - 9deg)) scale(1.07); }
-    to   { opacity: 1; transform: rotate(var(--rot, 0deg)); }
+    from { opacity: 0; transform: translate3d(0, -30px, 420px) rotateX(-30deg) rotate(calc(var(--rot, 0deg) - 12deg)); }
+    to   { opacity: 1; transform: translate3d(0, 0, var(--z, 0px)) rotateX(0deg) rotate(var(--rot, 0deg)); }
   }
   @keyframes rise {
     from { opacity: 0; transform: translateY(14px); }
     to   { opacity: 1; transform: none; }
   }
+}
+/* html.motion is set by the script, and only when the visitor has not asked for less motion */
+html.motion .collage > * { will-change: transform; }
+/* papers drop onto the board the first time they scroll into view */
+html.motion .land:not(.in) { opacity: 0; }
+html.motion .land.in {
+  animation: land-paper .85s cubic-bezier(.16, 1, .3, 1) backwards;
+  animation-delay: calc(var(--d, 0) * 90ms);
+}
+@keyframes land-paper {
+  from { opacity: 0; transform: perspective(1100px) translate3d(0, -24px, 320px) rotateX(-26deg) rotate(calc(var(--rot, 0deg) - 9deg)); }
+  to   { opacity: 1; transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0deg) rotate(var(--rot, 0deg)); }
+}
+/* each fan starts as one pile and deals open */
+html.motion .fan:not(.in) a:nth-child(1) { transform: translateX(88%) translateZ(-90px) rotate(-2deg); }
+html.motion .fan:not(.in) a:nth-child(2) { transform: translateZ(-60px) rotate(1deg); }
+html.motion .fan:not(.in) a:nth-child(3) { transform: translateX(-88%) translateZ(-120px) rotate(3deg); }
+html.motion .fan a:nth-child(2) { transition-delay: 70ms; }
+html.motion .fan a:nth-child(3) { transition-delay: 140ms; }
+html.motion .fan a:hover, html.motion .fan a:focus-visible { transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .id-card, .id-face, .fan a, .insta-grid a, .insta-grid img { transition: none; }
 }
 </style>
 </head>
@@ -601,7 +716,8 @@ ul { padding: 0; list-style: none; }
       <div class="tape board-tape board-tape-r" aria-hidden="true"></div>
 
       <div class="papers">
-        <div class="id-card">
+        <div class="id-card land" style="--d:0">
+          <div class="id-face id-front">
           <img src="assets/ranjitha.jpg" alt="Ranjitha in a red striped top and jeans, standing on a lawn" width="720" height="720" loading="lazy">
           <div>
             <p class="id-title">Creator card</p>
@@ -612,6 +728,7 @@ ul { padding: 0; list-style: none; }
               <dt>Status</dt><dd>UAE licensed creator, advertiser permit holder</dd>
               <dt>Handle</dt><dd>@ranji.vlogs</dd>
             </dl>
+            <button type="button" class="flip-btn">Turn over for the numbers</button>
           </div>
           <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true">
             <defs><path id="arc-lic" d="M17 60a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs>
@@ -620,23 +737,35 @@ ul { padding: 0; list-style: none; }
             <text font-size="10.5" fill="currentColor"><textPath href="#arc-lic" textLength="262" lengthAdjust="spacing">LICENSED CREATOR • UAE •</textPath></text>
             <text x="60" y="66" text-anchor="middle" font-size="19" fill="currentColor">UAE</text>
           </svg>
+          </div>
+          <div class="id-face id-back" inert>
+            <p class="id-title">The numbers</p>
+            <dl>
+              <dt>Instagram</dt><dd>24.6K followers</dd>
+              <dt>YouTube</dt><dd>419 videos, nearly all Shorts</dd>
+              <dt>Posting</dt><dd>A new video most days</dd>
+              <dt>Language</dt><dd>Tamil, with a bit of English</dd>
+            </dl>
+            <p class="id-asof">Counted in December 2026.</p>
+            <button type="button" class="flip-btn">Turn back</button>
+          </div>
         </div>
-        <figure class="polaroid p-tilt-l">
+        <figure class="polaroid p-tilt-l land" style="--d:1">
           <img src="assets/yt/9MxnmA7J-q0.jpg" alt="The Museum of the Future in Dubai" width="540" height="960" loading="lazy" style="object-position:50% 62%">
           <figcaption>Museum of the Future</figcaption>
         </figure>
-        <figure class="polaroid p-tilt-r">
+        <figure class="polaroid p-tilt-r land" style="--d:2">
           <img src="assets/yt/Hek3GA10uuM.jpg" alt="Ranjitha in a teal silk saree" width="540" height="960" loading="lazy" style="object-position:50% 45%">
           <figcaption>Saree days</figcaption>
         </figure>
-        <div class="pass" role="img" aria-label="Boarding pass from Coimbatore, CJB, to Dubai, DXB">
+        <div class="pass land" style="--d:3" role="img" aria-label="Boarding pass from Coimbatore, CJB, to Dubai, DXB">
           <div class="pass-end"><span class="pass-k">From</span><b class="pass-code">CJB</b><span class="pass-city">Coimbatore</span></div>
           <div class="pass-mid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
           <div class="pass-end pass-to"><span class="pass-k">To</span><b class="pass-code">DXB</b><span class="pass-city">Dubai</span></div>
         </div>
       </div>
 
-      <div class="note">
+      <div class="note land" style="--d:2">
         <h2 class="serif-pair"><em>More to know</em><span>about me</span></h2>
         <p>Hi, I’m Ranjitha. I grew up in Coimbatore, moved to Dubai, and somewhere between the two I started filming my days.</p>
         <p>You’ll find weekend trips around the Emirates, Chettinad recipes from my amma’s kitchen, festivals kept far from home and life as a mum to a little girl. I turn simple days into stories.</p>
@@ -652,7 +781,7 @@ ul { padding: 0; list-style: none; }
   </section>
 
   <section class="section" id="vlogs">
-    <div class="giant-row">
+    <div class="giant-row rise">
       <div class="polaroid flank flank-l" aria-hidden="true"><img src="assets/yt/pmomxaIHa5U.jpg" alt="" width="540" height="960" loading="lazy" style="object-position:50% 40%"></div>
       <h2 class="giant">The vlogs</h2>
       <div class="polaroid flank flank-r" aria-hidden="true"><img src="assets/yt/twprwoxWChA.jpg" alt="" width="540" height="960" loading="lazy" style="object-position:50% 22%"></div>
@@ -761,7 +890,7 @@ ul { padding: 0; list-style: none; }
   </section>
 
   <section class="section" id="collab">
-    <h2 class="giant wrap" lang="ta-Latn">Vaanga, pesalaam</h2>
+    <div class="rise"><h2 class="giant wrap" lang="ta-Latn">Vaanga, pesalaam</h2></div>
     <p class="giant-note wrap"><span lang="ta">வாங்க, பேசலாம்</span> is Tamil for “come, let’s talk”.</p>
     <div class="collab-grid wrap">
       <h3 class="serif-pair"><em>Ready to film?</em><span>Let’s work together</span></h3>
@@ -792,6 +921,9 @@ ul { padding: 0; list-style: none; }
 </footer>
 
 <script>
+  const root = document.documentElement;
+  root.classList.add('js');
+
   // Previous / Next move the Shorts strip by two cards.
   const strip = document.getElementById('strip');
   document.querySelectorAll('.strip-nav button').forEach(button => {
@@ -800,6 +932,104 @@ ul { padding: 0; list-style: none; }
       strip.scrollBy({ left: button.dataset.dir * (card.offsetWidth + 16) * 2 });
     });
   });
+
+  // The creator card turns over to show the numbers. The hidden side is inert so focus never lands on it.
+  const idCard = document.querySelector('.id-card');
+  const [idFront, idBack] = idCard.querySelectorAll('.id-face');
+  idCard.addEventListener('click', event => {
+    if (!event.target.closest('.flip-btn')) return;
+    const flipped = idCard.classList.toggle('flipped');
+    idFront.inert = flipped;
+    idBack.inert = !flipped;
+    (flipped ? idBack : idFront).querySelector('.flip-btn').focus({ preventScroll: true });
+  });
+
+  // Everything below is 3D motion. Skip all of it for visitors who ask for less.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    root.classList.add('motion');
+    const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
+    const hero = document.querySelector('.hero');
+    const collage = hero.querySelector('.collage');
+    const risers = document.querySelectorAll('.rise');
+    const pillars = [...document.querySelectorAll('.pillar')];
+    const stripCards = [...strip.children];
+    let aimX = 0, aimY = 0, leanX = 0, leanY = 0, queued = false;
+
+    function frame() {
+      queued = false;
+      // Hero: the collage lays back and its layers pull apart as it scrolls away, and it leans toward the pointer.
+      const away = clamp(scrollY / (hero.offsetHeight * .55));
+      leanX += (aimX - leanX) * .12;
+      leanY += (aimY - leanY) * .12;
+      collage.style.setProperty('--rx', `${(away * 32 - leanY * 9).toFixed(2)}deg`);
+      collage.style.setProperty('--ry', `${(leanX * 12).toFixed(2)}deg`);
+      collage.style.setProperty('--lift', (1 + away * 1.2).toFixed(3));
+      // Giant headings stand up off the desk as they come into view.
+      for (const el of risers) {
+        el.style.setProperty('--p', clamp((innerHeight - el.getBoundingClientRect().top) / (innerHeight * .5)).toFixed(3));
+      }
+      // A stacked card sinks back as the next one slides over it.
+      pillars.forEach((el, i) => {
+        const next = pillars[i + 1];
+        if (!next) return;
+        const covered = el.getBoundingClientRect().top + el.offsetHeight - next.getBoundingClientRect().top;
+        el.style.setProperty('--cover', clamp(covered / el.offsetHeight).toFixed(3));
+      });
+      if (Math.abs(aimX - leanX) + Math.abs(aimY - leanY) > .002) queue();
+    }
+    function queue() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(frame);
+    }
+
+    // The Shorts strip curves like a rack of cards: the further a card is from the middle, the more it turns away.
+    function bendStrip() {
+      const half = strip.clientWidth / 2;
+      const bend = Math.min(24, half / 22); // degrees at the edge: gentler on a phone, where only two cards fit
+      for (const card of stripCards) {
+        const turn = clamp((card.offsetLeft + card.offsetWidth / 2 - strip.scrollLeft - half) / half, -1.3, 1.3);
+        card.style.transform = `perspective(1100px) rotateY(${(turn * bend).toFixed(1)}deg) translateZ(${(Math.abs(turn) * bend * -2.5).toFixed(0)}px)`;
+      }
+    }
+
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', () => { queue(); bendStrip(); });
+    strip.addEventListener('scroll', bendStrip, { passive: true });
+    queue();
+    bendStrip();
+
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      hero.addEventListener('pointermove', event => {
+        aimX = event.clientX / innerWidth * 2 - 1;
+        aimY = event.clientY / innerHeight * 2 - 1;
+        queue();
+      });
+      hero.addEventListener('pointerleave', () => { aimX = aimY = 0; queue(); });
+      // Instagram covers tip toward the pointer.
+      document.querySelectorAll('.insta-grid a').forEach(tile => {
+        tile.addEventListener('pointermove', event => {
+          const box = tile.getBoundingClientRect();
+          tile.style.setProperty('--tx', ((event.clientX - box.left) / box.width * 2 - 1).toFixed(2));
+          tile.style.setProperty('--ty', ((event.clientY - box.top) / box.height * 2 - 1).toFixed(2));
+        });
+        tile.addEventListener('pointerleave', () => {
+          tile.style.removeProperty('--tx');
+          tile.style.removeProperty('--ty');
+        });
+      });
+    }
+
+    // Papers drop onto the board, and each fan of covers deals open, the first time they scroll into view.
+    const arrive = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('in');
+        arrive.unobserve(entry.target);
+      }
+    }, { rootMargin: '0px 0px -12% 0px' });
+    document.querySelectorAll('.land, .fan').forEach(el => arrive.observe(el));
+  }
 </script>
 </body>
 </html>

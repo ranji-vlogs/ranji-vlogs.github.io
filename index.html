@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ranji Vlogs | Travel, food and motherhood from Dubai</title>
-<meta name="description" content="Ranjitha is a Coimbatore ponnu living in Dubai and a UAE licensed creator. Travel, food, festivals and motherhood on YouTube and Instagram.">
+<title>Ranji Vlogs | Travel, food and lifestyle from Dubai</title>
+<meta name="description" content="Ranjitha is a Coimbatore ponnu living in Dubai and a UAE licensed creator. Travel, food, festivals and lifestyle on YouTube and Instagram.">
 <meta name="theme-color" content="#230C1B">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ranji Vlogs">
-<meta property="og:description" content="Travel, food and motherhood from a Coimbatore ponnu living in Dubai.">
+<meta property="og:description" content="Travel, food and lifestyle from a Coimbatore ponnu living in Dubai.">
 <meta property="og:image" content="https://ranji-vlogs.github.io/assets/share.jpg">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -196,8 +196,11 @@ ul { padding: 0; list-style: none; }
 /* The script turns the ball and stands each landmark on it. Without the script it is a still blue ball with the photo. */
 .globe {
   position: relative;
-  --S: min(720px, 94vw, 74vh);
+  /* as big as the screen allows: height left under the header, or a little past the edges on a phone, where only
+     the tip of a tall building is cut as it passes the side. The box is taller than the drawing, so it tucks in. */
+  --S: max(320px, min(900px, 108vw, (100svh - 181px) * 1.08));
   width: var(--S);
+  margin-block: calc(var(--S) * -.04);
   aspect-ratio: 1;
   isolation: isolate;
   touch-action: pan-y;
@@ -807,7 +810,7 @@ html.motion .fan a:hover, html.motion .fan a:focus-visible { transition-delay: 0
       </div>
       <div class="globe-name">
         <h1 class="globe-title"><span>Ranji</span> <span>Vlogs</span></h1>
-        <p class="globe-ribbon"><span>Travel, food &amp; motherhood</span></p>
+        <p class="globe-ribbon"><span>Travel, food &amp; lifestyle</span></p>
       </div>
     </div>
     <a class="hero-link text-link label" href="#vlogs">Watch the vlogs</a>
@@ -818,7 +821,7 @@ html.motion .fan a:hover, html.motion .fan a:focus-visible { transition-delay: 0
       Vanakkam, I’m Ranjitha, a Coimbatore ponnu living in Dubai.
       <em>This is my little world of travel<span class="chip" style="--rot:6deg"><img src="assets/yt/MKNezPr3B5U.jpg" alt="" width="540" height="960" loading="lazy"></span>,
       food<span class="chip" style="--rot:-5deg"><img src="assets/yt/QOk83bkw-zY.jpg" alt="" width="540" height="960" loading="lazy"></span>,
-      motherhood<span class="chip" style="--rot:4deg"><img src="assets/yt/p-gXKy9xNUI.jpg" alt="" width="540" height="960" loading="lazy"></span>
+      lifestyle<span class="chip" style="--rot:4deg"><img src="assets/yt/p-gXKy9xNUI.jpg" alt="" width="540" height="960" loading="lazy"></span>
       and all the raw, real moments in between.</em>
     </p>
     <ul class="facts">

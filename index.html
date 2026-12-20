@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranji Vlogs | Travel, food and motherhood from Dubai</title>
+<meta name="description" content="Ranjitha is a Coimbatore ponnu living in Dubai and a UAE licensed creator. Travel, food, festivals and motherhood on YouTube and Instagram.">
+<meta name="theme-color" content="#230C1B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ranji Vlogs">
+<meta property="og:description" content="Travel, food and motherhood from a Coimbatore ponnu living in Dubai.">
+<meta property="og:image" content="https://payanamwithus357.github.io/ranji-vlogs.github.io/assets/share.jpg">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,300..700&family=Noto+Serif+Display:ital,wdth,wght@0,62.5..100,300..600;1,62.5..100,300..600&display=swap" rel="stylesheet">
+<style>
+/* ---------- tokens ---------- */
+:root {
+  --night: #230C1B;        /* silk wine: page background. Swap for #101010 to get a neutral black page. */
+  --jasmine: #F7F0E3;      /* text on night, paper */
+  --marigold: #F2A31B;     /* actions, tape, focus */
+  --leaf: #B9CF8E;         /* banana-leaf paper */
+  --rose: #F1C6CF;         /* rose paper */
+  --kraft: #D9BF96;        /* board */
+  --air: #DCE7F5;          /* airmail paper */
+  --air-red: #C5362E;
+  --air-blue: #2D4EA2;
+  --ink: #1B0915;          /* text on paper */
+  --line: rgba(247, 240, 227, .24);
+
+  --serif: "Noto Serif Display", "Times New Roman", serif;
+  --sans: "Anek Tamil", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --t-label: .8125rem;
+  --t-body: 1rem;
+  --t-sub: clamp(1.25rem, .9rem + 1.1vw, 1.75rem);
+  --t-title: clamp(2rem, 1.3rem + 2.4vw, 3rem);
+  --t-statement: clamp(1.7rem, 1rem + 2.7vw, 3rem);
+  --t-pair: clamp(2.5rem, 1.3rem + 3.8vw, 4.5rem);
+  --t-name: clamp(3.25rem, 1.6rem + 6.4vw, 6rem);
+  --t-giant: clamp(3.25rem, 11.5vw, 10rem);
+
+  --gutter: clamp(16px, 2.4vw, 32px);
+  --space: clamp(84px, 11vw, 168px);
+  --header-h: 68px;
+
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--header-h) + 16px); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--jasmine);
+  font-family: var(--sans);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--marigold); outline-offset: 3px; border-radius: 2px; }
+.on-paper :focus-visible { outline-color: var(--ink); }
+
+.label {
+  font-size: var(--t-label);
+  font-weight: 500;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+/* every use of the display serif: condensed width, light at display sizes */
+.serif-pair, .giant, .hero h1, .hero-kicker, .statement em, .pass-code, .id-title, .pillar h3, .strip-more b, .papers figcaption {
+  font-family: var(--serif);
+  font-stretch: 70%;
+  font-weight: 400;
+}
+/* below giant sizes the hairlines need more weight to hold on 1x screens */
+.serif-pair, .hero-kicker, .id-title, .pillar h3, .papers figcaption { font-weight: 500; }
+.serif-pair { font-size: var(--t-pair); line-height: 1; letter-spacing: -.005em; }
+.serif-pair em { display: block; }
+.serif-pair span { display: block; text-transform: uppercase; }
+.giant {
+  font-size: var(--t-giant);
+  line-height: .9;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: -.01em;
+}
+.wrap { padding-inline: var(--gutter); }
+.section { padding-block: var(--space) 0; }
+
+.btn {
+  display: inline-block;
+  padding: .8em 1.4em .7em;
+  background: var(--marigold);
+  color: var(--ink);
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.btn:hover { background: var(--jasmine); }
+.btn-ink { background: var(--ink); color: var(--jasmine); }
+.btn-ink:hover { background: var(--air-blue); }
+.text-link { text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.text-link:hover { color: var(--marigold); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li {
+  font-size: .9375rem;
+  line-height: 1.2;
+  padding: .44em .8em .3em;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+}
+
+/* ---------- paper pieces ---------- */
+.polaroid {
+  display: flow-root;
+  background: #FCFAF4;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 18px 34px -12px rgba(0, 0, 0, .6);
+}
+.polaroid img { width: 90%; margin: 5% 5% 0; aspect-ratio: 1; object-fit: cover; }
+.polaroid::after { content: ""; display: block; padding-bottom: 17%; }
+.polaroid figcaption { padding: 4.5% 5% 6%; text-align: center; line-height: 1.1; }
+.polaroid:has(figcaption)::after { content: none; }
+
+.tape { background: rgba(242, 163, 27, .84); filter: url(#rough); }
+.torn { filter: url(#torn); }
+
+.postmark { color: #27418F; font-family: var(--sans); font-weight: 600; }
+.postmark-red { color: #9E2420; }
+
+.stamp {
+  container-type: inline-size;
+  border: 5px dotted var(--jasmine);
+  background: var(--jasmine);
+  background-clip: padding-box;
+  padding: 5px;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .35));
+}
+.stamp-face {
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  height: 100%;
+  padding: 12% 6%;
+  background: var(--marigold);
+  color: var(--ink);
+  text-align: center;
+  line-height: 1.1;
+}
+.stamp-face b { font-size: 16.5cqw; font-stretch: 88%; font-weight: 600; }
+.stamp-face small { font-size: 8.5cqw; letter-spacing: .08em; text-transform: uppercase; }
+
+.pass {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: end;
+  gap: 4%;
+  padding: 7% 5% 4%;
+  background:
+    repeating-linear-gradient(-45deg, var(--air-red) 0 9px, var(--jasmine) 9px 18px, var(--air-blue) 18px 27px, var(--jasmine) 27px 36px) top / 100% 9px no-repeat,
+    var(--jasmine);
+  color: var(--ink);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 16px 30px -12px rgba(0, 0, 0, .6);
+}
+.pass-end { display: grid; }
+.pass-to { text-align: right; }
+.pass-k, .pass-city { font-size: max(.5625rem, 2.1cqw); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.pass-code { font-size: 11.5cqw; line-height: .95; }
+.pass-mid { display: flex; align-items: center; gap: 6px; padding-bottom: 3%; color: var(--air-blue); }
+.pass-mid::before, .pass-mid::after { content: ""; flex: 1; border-top: 2px dashed currentColor; }
+.pass-mid svg { width: max(14px, 4cqw); height: auto; transform: rotate(90deg); fill: currentColor; }
+
+/* ---------- header ---------- */
+.site-head {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--header-h);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding-inline: var(--gutter);
+  background: rgba(35, 12, 27, .84);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; justify-self: start; }
+.brand img { width: 40px; height: 40px; object-fit: cover; border-radius: 3px; }
+.site-nav { display: flex; gap: clamp(16px, 2.4vw, 34px); }
+.site-nav a, .head-cta { text-decoration: none; }
+.site-nav a:hover, .head-cta:hover { color: var(--marigold); }
+.head-cta { justify-self: end; }
+
+/* ---------- hero ---------- */
+.hero {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: clamp(20px, 3.2vh, 40px);
+  padding: calc(var(--header-h) + 24px) var(--gutter) 48px;
+  text-align: center;
+}
+.collage {
+  position: relative;
+  width: min(640px, 92vw, 74vh);
+  aspect-ratio: 10 / 7;
+}
+.collage > * { position: absolute; transform: rotate(var(--rot, 0deg)); }
+.c-rose { left: 3%; top: 13%; width: 50%; height: 66%; background: var(--rose); --rot: -8deg; }
+.c-leaf { right: 1%; top: 5%; width: 43%; height: 60%; background: var(--leaf); --rot: 9deg; }
+.c-rose .postmark { position: absolute; left: 5%; top: 24%; width: 42%; transform: rotate(-9deg); }
+.c-leaf .postmark { position: absolute; right: 7%; top: 9%; width: 50%; transform: rotate(6deg); }
+.c-pass { left: -1%; top: 49%; width: 102%; --rot: -3deg; }
+.c-polaroid { left: 29%; top: 0; width: 42%; --rot: 3deg; }
+.c-tape { left: 42%; top: -3%; width: 17%; height: 6.5%; --rot: -5deg; }
+.c-stamp { left: 9%; top: -2%; width: 19%; --rot: -9deg; }
+
+.hero-kicker { font-size: var(--t-sub); line-height: 1.1; font-stretch: 84%; }
+.hero h1 { font-size: var(--t-name); line-height: .95; text-transform: uppercase; letter-spacing: -.005em; margin-top: .08em; }
+.hero-link { display: inline-block; margin-top: 1.4em; }
+
+/* ---------- statement ---------- */
+.statement {
+  max-width: 30em;
+  font-size: var(--t-statement);
+  line-height: 1.18;
+  letter-spacing: -.012em;
+  font-stretch: 92%;
+}
+.statement em { font-size: 1.06em; font-stretch: 80%; letter-spacing: -.005em; }
+.chip {
+  display: inline-block;
+  width: .95em;
+  height: 1.2em;
+  margin: 0 .12em 0 .18em;
+  vertical-align: -.2em;
+  border: 3px solid #FCFAF4;
+  box-shadow: 0 6px 12px -4px rgba(0, 0, 0, .6);
+  transform: rotate(var(--rot, 5deg));
+  overflow: hidden;
+}
+.chip img { width: 100%; height: 100%; object-fit: cover; }
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 44px);
+  margin-top: clamp(40px, 6vw, 84px);
+  font-size: .9375rem;
+  line-height: 1.45;
+}
+.facts b { font-weight: 600; }
+
+/* ---------- about board ---------- */
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: clamp(28px, 5vw, 72px) clamp(18px, 4vw, 60px);
+  background: var(--kraft);
+  border-radius: 16px;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(27, 9, 21, .12), inset 0 -30px 60px -40px rgba(27, 9, 21, .45);
+}
+.board-tape { position: absolute; top: -12px; width: clamp(70px, 9vw, 120px); height: 28px; }
+.board-tape-l { left: 7%; transform: rotate(-7deg); }
+.board-tape-r { right: 9%; transform: rotate(5deg); }
+.papers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+  align-items: start;
+}
+.id-card {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: clamp(84px, 26%, 132px) 1fr;
+  gap: clamp(12px, 2vw, 22px);
+  padding: clamp(14px, 2vw, 22px);
+  background: #FCFAF4;
+  border-radius: 10px;
+  transform: rotate(-2.5deg);
+  box-shadow: 0 14px 26px -14px rgba(27, 9, 21, .7);
+  position: relative;
+}
+.id-card > img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; border-radius: 4px; }
+.id-title { font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1; margin-bottom: .45em; }
+.id-card dl { display: grid; grid-template-columns: auto 1fr; gap: .15em .9em; font-size: .875rem; line-height: 1.35; }
+.id-card dt { font-size: .6875rem; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; opacity: .68; padding-top: .22em; }
+.id-card .postmark { position: absolute; right: -2%; top: -22%; width: clamp(70px, 21%, 100px); transform: rotate(12deg); }
+.papers figcaption { font-stretch: 84%; font-style: italic; font-size: 1.125rem; }
+.p-tilt-l { transform: rotate(-4deg); }
+.p-tilt-r { transform: rotate(3.5deg); margin-top: 12%; }
+.papers .pass { grid-column: 1 / -1; transform: rotate(1.5deg); margin-top: -4%; }
+
+.note {
+  padding: clamp(20px, 3.4vw, 44px);
+  background: var(--air);
+  border: 11px solid transparent;
+  border-image: repeating-linear-gradient(-45deg, var(--air-red) 0 10px, var(--air) 10px 20px, var(--air-blue) 20px 30px, var(--air) 30px 40px) 11;
+  transform: rotate(1deg);
+  box-shadow: 0 18px 30px -18px rgba(27, 9, 21, .75);
+}
+.note .serif-pair { font-size: clamp(2.25rem, 1.3rem + 2.8vw, 3.5rem); margin-bottom: .45em; }
+.note p { max-width: 34em; }
+.note p + p { margin-top: 1em; }
+.note-places { margin-top: 1.6em; padding-top: 1.2em; border-top: 1px dashed rgba(27, 9, 21, .45); }
+.note-places .label { display: block; margin-bottom: .7em; }
+
+/* ---------- the vlogs ---------- */
+.giant-row {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-inline: var(--gutter);
+  margin-bottom: clamp(28px, 5vw, 72px);
+}
+.flank { position: absolute; top: 50%; width: clamp(84px, 11vw, 168px); }
+.flank-l { left: clamp(8px, 6vw, 110px); transform: translateY(-58%) rotate(-11deg); }
+.flank-r { right: clamp(8px, 6vw, 110px); transform: translateY(-40%) rotate(9deg); }
+
+.pillars { display: grid; gap: 16px; max-width: 1400px; margin-inline: auto; }
+.pillar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(20px, 2.8vw, 36px);
+  background: var(--night);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.pillar h3 { font-size: var(--t-title); line-height: 1.02; max-width: 9em; }
+.pillar p { max-width: 31em; margin-block: 1.1em 1.5em; }
+.fan { display: flex; justify-content: center; padding-block: 3% 5%; }
+.fan a {
+  flex: 0 1 31%;
+  margin-inline: -1.5%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 3px solid #FCFAF4;
+  box-shadow: 0 18px 32px -14px rgba(0, 0, 0, .75);
+  transform: translateY(var(--y, 0)) rotate(var(--rot, 0deg));
+  transition: transform .25s ease;
+}
+.fan a:nth-child(1) { --rot: -6deg; --y: 4%; }
+.fan a:nth-child(2) { --rot: 1.5deg; --y: -4%; z-index: 1; }
+.fan a:nth-child(3) { --rot: 7deg; --y: 5%; }
+.fan a:hover, .fan a:focus-visible { transform: translateY(-6%) rotate(0deg); z-index: 2; }
+.fan img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+
+/* ---------- fresh uploads ---------- */
+.split-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-bottom: clamp(24px, 3.6vw, 48px);
+}
+.split-head p { margin-top: 1em; max-width: 30em; }
+.strip-nav { display: flex; gap: 28px; }
+.strip-nav button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  padding: 0 0 2px;
+  cursor: pointer;
+}
+.strip-nav button:hover { color: var(--marigold); }
+.strip {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 4px var(--gutter) 20px;
+  margin-inline: calc(var(--gutter) * -1);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.strip li { flex: 0 0 clamp(170px, 19vw, 250px); scroll-snap-align: start; scroll-margin-left: var(--gutter); }
+.strip a { display: block; text-decoration: none; }
+.strip img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; }
+.strip span { display: block; margin-top: .7em; font-size: .9375rem; line-height: 1.3; }
+.strip a:hover span { color: var(--marigold); }
+.strip-more a {
+  display: grid;
+  place-content: center;
+  gap: .5em;
+  aspect-ratio: 9 / 16;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: center;
+}
+.strip-more b { font-size: clamp(3rem, 5vw, 4.5rem); line-height: .9; }
+.strip-more span { margin-top: 0; }
+
+/* ---------- instagram ---------- */
+.insta-board {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: clamp(28px, 5vw, 72px) clamp(18px, 4vw, 60px);
+  background: var(--jasmine);
+  color: var(--ink);
+  border-radius: 16px;
+  text-align: center;
+}
+.insta-board > p { max-width: 30em; margin: 1.1em auto 0; }
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.4vw, 18px);
+  margin-block: clamp(24px, 4vw, 52px);
+}
+.insta-grid a { display: block; border-radius: 8px; overflow: hidden; }
+.insta-grid img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; transition: transform .3s ease; }
+.insta-grid a:hover img { transform: scale(1.04); }
+
+/* ---------- collab ---------- */
+.giant-note { text-align: center; margin-top: 1.2em; }
+.collab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: start;
+  max-width: 1240px;
+  margin: clamp(40px, 6vw, 88px) auto 0;
+}
+.collab-grid p { max-width: 32em; }
+.collab-grid .tags { margin-block: 1.4em 2em; }
+.collab-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+
+/* ---------- footer ---------- */
+.site-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-top: var(--space);
+  padding: 22px var(--gutter) 26px;
+  border-top: 1px solid var(--line);
+}
+.site-foot ul { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.site-foot a { text-decoration: none; }
+.site-foot a:hover { color: var(--marigold); }
+
+/* ---------- wide screens: cards stack as you scroll ---------- */
+@media (min-width: 900px) and (min-height: 680px) {
+  .pillar { position: sticky; top: calc(var(--header-h) + 10px + var(--i) * 18px); min-height: min(520px, 68vh); }
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 899px) {
+  .site-nav { display: none; }
+  .site-head { grid-template-columns: 1fr auto; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .board, .pillar, .collab-grid { grid-template-columns: minmax(0, 1fr); }
+  .flank { display: none; }
+  .fan { padding-block: 6% 4%; }
+  .note { transform: none; }
+}
+@media (max-width: 560px) {
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .insta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brand .label span { display: none; }
+  .id-card dl { font-size: .8125rem; }
+}
+
+/* ---------- motion: one page-load moment, the collage landing on the desk ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .strip { scroll-behavior: smooth; }
+  .collage > * {
+    animation: land .7s cubic-bezier(.2, .8, .2, 1) both;
+    animation-delay: calc(var(--d, 0) * 95ms + 120ms);
+  }
+  .hero-text { animation: rise .7s ease-out .95s both; }
+  @keyframes land {
+    from { opacity: 0; transform: translateY(-34px) rotate(calc(var(--rot, 0deg) - 9deg)) scale(1.07); }
+    to   { opacity: 1; transform: rotate(var(--rot, 0deg)); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+  }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="torn" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="rough" x="-6%" y="-20%" width="112%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="3" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<header class="site-head">
+  <a class="brand" href="#top" aria-label="Ranji Vlogs, back to top">
+    <img src="assets/icon.png" alt="" width="96" height="96">
+    <span class="label">Ranji Vlogs<br><span>Ranjitha</span></span>
+  </a>
+  <nav class="site-nav label" aria-label="Sections">
+    <a href="#about">About me</a>
+    <a href="#vlogs">The vlogs</a>
+    <a href="#instagram">Instagram</a>
+  </nav>
+  <a class="head-cta label" href="#collab">Work with me</a>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="collage" aria-hidden="true">
+      <div class="c-rose torn" style="--d:0">
+        <svg class="postmark postmark-red" viewBox="0 0 120 120">
+          <defs><path id="arc-home" d="M17 60a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs>
+          <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <text font-size="10.5" fill="currentColor"><textPath href="#arc-home" textLength="262" lengthAdjust="spacing">COIMBATORE • TAMIL NADU • INDIA •</textPath></text>
+          <text x="60" y="58" text-anchor="middle" font-size="13" fill="currentColor">641 001</text>
+          <path d="M36 68q6-5 12 0t12 0t12 0t12 0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M36 75q6-5 12 0t12 0t12 0t12 0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        </svg>
+      </div>
+      <div class="c-leaf torn" style="--d:1">
+        <svg class="postmark" viewBox="0 0 120 120">
+          <defs><path id="arc-now" d="M17 60a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs>
+          <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <text font-size="10.5" fill="currentColor"><textPath href="#arc-now" textLength="262" lengthAdjust="spacing">DUBAI • UNITED ARAB EMIRATES •</textPath></text>
+          <text x="60" y="66" text-anchor="middle" font-size="19" fill="currentColor">DXB</text>
+        </svg>
+      </div>
+      <div class="pass c-pass" style="--d:2">
+        <div class="pass-end"><span class="pass-k">From</span><b class="pass-code">CJB</b><span class="pass-city">Coimbatore</span></div>
+        <div class="pass-mid"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+        <div class="pass-end pass-to"><span class="pass-k">To</span><b class="pass-code">DXB</b><span class="pass-city">Dubai</span></div>
+      </div>
+      <div class="polaroid c-polaroid" style="--d:4">
+        <img src="assets/ranjitha.jpg" alt="" width="720" height="720" fetchpriority="high">
+      </div>
+      <div class="stamp c-stamp" style="--d:6"><div class="stamp-face"><b lang="ta">வணக்கம்</b><small>Vanakkam</small></div></div>
+      <div class="tape c-tape" style="--d:7"></div>
+    </div>
+    <div class="hero-text">
+      <p class="hero-kicker">Travel, food &amp; motherhood</p>
+      <h1>Ranji Vlogs</h1>
+      <a class="hero-link text-link label" href="#vlogs">Watch the vlogs</a>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <p class="statement">
+      Vanakkam, I’m Ranjitha, a Coimbatore ponnu living in Dubai.
+      <em>This is my little world of travel<span class="chip" style="--rot:6deg"><img src="assets/yt/MKNezPr3B5U.jpg" alt="" width="540" height="960" loading="lazy"></span>,
+      food<span class="chip" style="--rot:-5deg"><img src="assets/yt/QOk83bkw-zY.jpg" alt="" width="540" height="960" loading="lazy"></span>,
+      motherhood<span class="chip" style="--rot:4deg"><img src="assets/yt/p-gXKy9xNUI.jpg" alt="" width="540" height="960" loading="lazy"></span>
+      and all the raw, real moments in between.</em>
+    </p>
+    <ul class="facts">
+      <li><b>Licensed in the UAE.</b> I hold a UAE creator licence and an advertiser permit, so paid work is done by the book.</li>
+      <li><b>Tamil at heart.</b> Recipes, festivals and jokes told the way we talk at home, in Tamil with a bit of English.</li>
+      <li><b>Two places to watch.</b> 24.6K people follow on Instagram, and there are 419 videos on YouTube.</li>
+      <li><b>Simple days, real stories.</b> No studio. Just our home, the kitchen and wherever the weekend takes us.</li>
+    </ul>
+  </section>
+
+  <section class="section wrap" id="about">
+    <div class="board on-paper">
+      <div class="tape board-tape board-tape-l" aria-hidden="true"></div>
+      <div class="tape board-tape board-tape-r" aria-hidden="true"></div>
+
+      <div class="papers">
+        <div class="id-card">
+          <img src="assets/ranjitha.jpg" alt="Ranjitha in a red striped top and jeans, standing on a lawn" width="720" height="720" loading="lazy">
+          <div>
+            <p class="id-title">Creator card</p>
+            <dl>
+              <dt>Name</dt><dd>Ranjitha</dd>
+              <dt>From</dt><dd>Coimbatore, Tamil Nadu</dd>
+              <dt>Lives in</dt><dd>Dubai, UAE</dd>
+              <dt>Status</dt><dd>UAE licensed creator, advertiser permit holder</dd>
+              <dt>Handle</dt><dd>@ranji.vlogs</dd>
+            </dl>
+          </div>
+          <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="arc-lic" d="M17 60a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs>
+            <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <text font-size="10.5" fill="currentColor"><textPath href="#arc-lic" textLength="262" lengthAdjust="spacing">LICENSED CREATOR • UAE •</textPath></text>
+            <text x="60" y="66" text-anchor="middle" font-size="19" fill="currentColor">UAE</text>
+          </svg>
+        </div>
+        <figure class="polaroid p-tilt-l">
+          <img src="assets/yt/9MxnmA7J-q0.jpg" alt="The Museum of the Future in Dubai" width="540" height="960" loading="lazy" style="object-position:50% 62%">
+          <figcaption>Museum of the Future</figcaption>
+        </figure>
+        <figure class="polaroid p-tilt-r">
+          <img src="assets/yt/Hek3GA10uuM.jpg" alt="Ranjitha in a teal silk saree" width="540" height="960" loading="lazy" style="object-position:50% 45%">
+          <figcaption>Saree days</figcaption>
+        </figure>
+        <div class="pass" role="img" aria-label="Boarding pass from Coimbatore, CJB, to Dubai, DXB">
+          <div class="pass-end"><span class="pass-k">From</span><b class="pass-code">CJB</b><span class="pass-city">Coimbatore</span></div>
+          <div class="pass-mid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+          <div class="pass-end pass-to"><span class="pass-k">To</span><b class="pass-code">DXB</b><span class="pass-city">Dubai</span></div>
+        </div>
+      </div>
+
+      <div class="note">
+        <h2 class="serif-pair"><em>More to know</em><span>about me</span></h2>
+        <p>Hi, I’m Ranjitha. I grew up in Coimbatore, moved to Dubai, and somewhere between the two I started filming my days.</p>
+        <p>You’ll find weekend trips around the Emirates, Chettinad recipes from my amma’s kitchen, festivals kept far from home and life as a mum to a little girl. I turn simple days into stories.</p>
+        <p>I’m a UAE licensed creator with an advertiser permit, so restaurants, attractions and brands can work with me with the paperwork in place.</p>
+        <div class="note-places">
+          <span class="label">Places on the channel</span>
+          <ul class="tags">
+            <li>Dubai</li><li>Abu Dhabi</li><li>Al Ain</li><li>Ooty</li><li>Hyderabad</li><li>Seychelles</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="vlogs">
+    <div class="giant-row">
+      <div class="polaroid flank flank-l" aria-hidden="true"><img src="assets/yt/pmomxaIHa5U.jpg" alt="" width="540" height="960" loading="lazy" style="object-position:50% 40%"></div>
+      <h2 class="giant">The vlogs</h2>
+      <div class="polaroid flank flank-r" aria-hidden="true"><img src="assets/yt/twprwoxWChA.jpg" alt="" width="540" height="960" loading="lazy" style="object-position:50% 22%"></div>
+    </div>
+
+    <div class="pillars wrap">
+      <article class="pillar" style="--i:0">
+        <div>
+          <h3>Trips and days out</h3>
+          <p>Weekend drives across the Emirates and trips back home to the hills: the BAPS temple in Abu Dhabi, penguins at SeaWorld, the 30 dirham mini train in Al Ain, slow mornings in Ooty.</p>
+          <ul class="tags"><li>Abu Dhabi</li><li>Al Ain</li><li>Dubai Safari Park</li><li>Ooty</li><li>Hyderabad</li></ul>
+        </div>
+        <div class="fan">
+          <a href="https://www.youtube.com/shorts/unCSyfM8zH0" target="_blank" rel="noopener"><img src="assets/yt/unCSyfM8zH0.jpg" alt="Short: the BAPS temple in Abu Dhabi" width="540" height="960" loading="lazy"></a>
+          <a href="https://www.youtube.com/shorts/z7BF421w-1I" target="_blank" rel="noopener"><img src="assets/yt/z7BF421w-1I.jpg" alt="Short: penguins at SeaWorld Abu Dhabi" width="540" height="960" loading="lazy"></a>
+          <a href="https://www.youtube.com/shorts/XceccIWqTzI" target="_blank" rel="noopener"><img src="assets/yt/XceccIWqTzI.jpg" alt="Short: the mini train in Al Ain at sunset" width="540" height="960" loading="lazy"></a>
+        </div>
+      </article>
+
+      <article class="pillar" style="--i:1">
+        <div>
+          <h3>Food, at home and out</h3>
+          <p>Chettinad recipes the way my amma makes them, millet dosas, a full sadhya on a banana leaf, and the restaurants in namma Dubai that taste like home.</p>
+          <ul class="tags"><li>Chettinad recipes</li><li>Millets</li><li>Restaurant finds</li><li>Street food</li><li>Biryani</li></ul>
+        </div>
+        <div class="fan">
+          <a href="https://www.youtube.com/shorts/W9d38h3CA8I" target="_blank" rel="noopener"><img src="assets/yt/W9d38h3CA8I.jpg" alt="Short: amma’s special meen kuzhambu" width="540" height="960" loading="lazy"></a>
+          <a href="https://www.youtube.com/shorts/QOk83bkw-zY" target="_blank" rel="noopener"><img src="assets/yt/QOk83bkw-zY.jpg" alt="Short: Onam sadhya on a banana leaf" width="540" height="960" loading="lazy"></a>
+          <a href="https://www.youtube.com/shorts/obzEc0f89v8" target="_blank" rel="noopener"><img src="assets/yt/obzEc0f89v8.jpg" alt="Short: authentic Indian flavours at a Dubai restaurant" width="540" height="960" loading="lazy"></a>
+        </div>
+      </article>
+
+      <article class="pillar" style="--i:2">
+        <div>
+          <h3>Festivals and faith</h3>
+          <p>Diwali in Dubai, Karthigai Deepam lamps, seven days of Kandha Sashti viratham, Onam and Thaipusam, kept the way we keep them back home.</p>
+          <ul class="tags"><li>Diwali</li><li>Karthigai Deepam</li><li>Kandha Sashti</li><li>Onam</li><li>Thaipusam</li><li>Sarees</li></ul>
+        </div>
+        <div class="fan">
+          <a href="https://www.youtube.com/shorts/T1k-hgWm-jo" target="_blank" rel="noopener"><img src="assets/yt/T1k-hgWm-jo.jpg" alt="Short: lamps and roses on a kolam, day one of Kandha Sashti viratham" width="540" height="960" loading="lazy"></a>
+          <a href="https://www.youtube.com/shorts/N82h47iVkP0" target="_blank" rel="noopener"><img src="assets/yt/N82h47iVkP0.jpg" alt="Short: Diwali saree transition in a purple silk saree" width="540" height="960" loading="lazy"></a>
+          <a href="https://www.youtube.com/shorts/CQlSYpDRttM" target="_blank" rel="noopener"><img src="assets/yt/CQlSYpDRttM.jpg" alt="Short: Varalakshmi Vratham in Dubai" width="540" height="960" loading="lazy"></a>
+        </div>
+      </article>
+
+      <article class="pillar" style="--i:3">
+        <div>
+          <h3>Home and everyday Dubai</h3>
+          <p>Budget finds, corners I set up at home myself, house hunting tips and the relatable side of NRI life as a mum.</p>
+          <ul class="tags"><li>Budget finds</li><li>Home decor</li><li>House hunting</li><li>Relatable</li><li>Montessori at home</li></ul>
+        </div>
+        <div class="fan">
+          <a href="https://www.youtube.com/shorts/e8QT-MTBxrQ" target="_blank" rel="noopener"><img src="assets/yt/e8QT-MTBxrQ.jpg" alt="Short: Dubai’s viral home decor store" width="540" height="960" loading="lazy"></a>
+          <a href="https://www.youtube.com/shorts/VwYqKoTVels" target="_blank" rel="noopener"><img src="assets/yt/VwYqKoTVels.jpg" alt="Short: relatable NRI life" width="540" height="960" loading="lazy"></a>
+          <a href="https://www.youtube.com/shorts/c-YdJLhCpus" target="_blank" rel="noopener"><img src="assets/yt/c-YdJLhCpus.jpg" alt="Short: painting, my kind of peace" width="540" height="960" loading="lazy"></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="fresh">
+    <div class="split-head">
+      <div>
+        <h2 class="serif-pair"><em>Fresh uploads</em><span>on YouTube</span></h2>
+        <p>419 videos so far, nearly all of them Shorts.</p>
+      </div>
+      <div class="strip-nav">
+        <button type="button" class="label" data-dir="-1">Previous</button>
+        <button type="button" class="label" data-dir="1">Next</button>
+      </div>
+    </div>
+    <ul class="strip" id="strip" tabindex="0" aria-label="Recent Shorts">
+      <li><a href="https://www.youtube.com/shorts/SiqG1x8d6vg" target="_blank" rel="noopener"><img src="assets/yt/SiqG1x8d6vg.jpg" alt="" width="540" height="960" loading="lazy"><span>More than a gift</span></a></li>
+      <li><a href="https://www.youtube.com/shorts/kxHkE_a-usU" target="_blank" rel="noopener"><img src="assets/yt/kxHkE_a-usU.jpg" alt="" width="540" height="960" loading="lazy"><span>Budget friendly plant decor</span></a></li>
+      <li><a href="https://www.youtube.com/shorts/lGScMyPwPtM" target="_blank" rel="noopener"><img src="assets/yt/lGScMyPwPtM.jpg" alt="" width="540" height="960" loading="lazy"><span>Dubai’s budget friendly Christmas finds</span></a></li>
+      <li><a href="https://www.youtube.com/shorts/B1Ql8xlhU6c" target="_blank" rel="noopener"><img src="assets/yt/B1Ql8xlhU6c.jpg" alt="" width="540" height="960" loading="lazy"><span>Any food lovers?</span></a></li>
+      <li><a href="https://www.youtube.com/shorts/fIKt_ArLjzk" target="_blank" rel="noopener"><img src="assets/yt/fIKt_ArLjzk.jpg" alt="" width="540" height="960" loading="lazy"><span>Believe in god</span></a></li>
+      <li><a href="https://www.youtube.com/shorts/KJNRcOIUTlc" target="_blank" rel="noopener"><img src="assets/yt/KJNRcOIUTlc.jpg" alt="" width="540" height="960" loading="lazy"><span>UAE National Day at Dubai Safari Park</span></a></li>
+      <li><a href="https://www.youtube.com/shorts/N5kGkEYxRQA" target="_blank" rel="noopener"><img src="assets/yt/N5kGkEYxRQA.jpg" alt="" width="540" height="960" loading="lazy"><span>55th UAE National Day</span></a></li>
+      <li><a href="https://www.youtube.com/shorts/SZ0l90D7AQI" target="_blank" rel="noopener"><img src="assets/yt/SZ0l90D7AQI.jpg" alt="" width="540" height="960" loading="lazy"><span>Dosa maavu is an emotion</span></a></li>
+      <li><a href="https://www.youtube.com/shorts/PF7d676z2ww" target="_blank" rel="noopener"><img src="assets/yt/PF7d676z2ww.jpg" alt="" width="540" height="960" loading="lazy"><span>Murugar blessings</span></a></li>
+      <li><a href="https://www.youtube.com/shorts/AHMQokzkf2g" target="_blank" rel="noopener"><img src="assets/yt/AHMQokzkf2g.jpg" alt="" width="540" height="960" loading="lazy"><span>Karthigai Deepam tips</span></a></li>
+      <li><a href="https://www.youtube.com/shorts/3eBooFqi-cg" target="_blank" rel="noopener"><img src="assets/yt/3eBooFqi-cg.jpg" alt="" width="540" height="960" loading="lazy"><span>Sid Sriram live in Dubai</span></a></li>
+      <li><a href="https://www.youtube.com/shorts/dvCdbn0s8wM" target="_blank" rel="noopener"><img src="assets/yt/dvCdbn0s8wM.jpg" alt="" width="540" height="960" loading="lazy"><span>Happy Deepavali to everyone</span></a></li>
+      <li class="strip-more"><a href="https://www.youtube.com/@Ranji_vlogs007/shorts" target="_blank" rel="noopener"><b>419</b><span>See every video on YouTube</span></a></li>
+    </ul>
+  </section>
+
+  <section class="section wrap" id="instagram">
+    <div class="insta-board on-paper">
+      <h2 class="serif-pair"><em>On Instagram:</em><span>@ranji.vlogs</span></h2>
+      <p>24.6K people follow along for reels on Dubai finds, festivals and food.</p>
+      <ul class="insta-grid">
+        <li><a href="https://www.instagram.com/ranji.vlogs/reel/DhKxBNIt81l/" target="_blank" rel="noopener"><img src="assets/ig/DhKxBNIt81l.jpg" alt="Reel: Love Bite movie review" width="360" height="640" loading="lazy"></a></li>
+        <li><a href="https://www.instagram.com/ranji.vlogs/reel/DhFnJEetDWg/" target="_blank" rel="noopener"><img src="assets/ig/DhFnJEetDWg.jpg" alt="Reel: Buhari Christmas virunthu in Dubai" width="360" height="640" loading="lazy"></a></li>
+        <li><a href="https://www.instagram.com/ranji.vlogs/reel/Dg95Q43sSnl/" target="_blank" rel="noopener"><img src="assets/ig/Dg95Q43sSnl.jpg" alt="Reel: free drone and laser show in Dubai" width="361" height="640" loading="lazy"></a></li>
+        <li><a href="https://www.instagram.com/ranji.vlogs/reel/Dg7OKAZtW-j/" target="_blank" rel="noopener"><img src="assets/ig/Dg7OKAZtW-j.jpg" alt="Reel: Christmas celebration at Global Village" width="361" height="640" loading="lazy"></a></li>
+        <li><a href="https://www.instagram.com/ranji.vlogs/reel/Dg2KOGNt18B/" target="_blank" rel="noopener"><img src="assets/ig/Dg2KOGNt18B.jpg" alt="Reel: Dubai’s budget friendly Christmas store" width="361" height="640" loading="lazy"></a></li>
+        <li><a href="https://www.instagram.com/ranji.vlogs/reel/Dgzmk7ltil8/" target="_blank" rel="noopener"><img src="assets/ig/Dgzmk7ltil8.jpg" alt="Reel: Dubai Miracle Garden" width="360" height="640" loading="lazy"></a></li>
+        <li><a href="https://www.instagram.com/ranji.vlogs/reel/DgXIbAKt38f/" target="_blank" rel="noopener"><img src="assets/ig/DgXIbAKt38f.jpg" alt="Reel: how was your 2026?" width="361" height="640" loading="lazy"></a></li>
+        <li><a href="https://www.instagram.com/ranji.vlogs/reel/Df4Tk34q9Qh/" target="_blank" rel="noopener"><img src="assets/ig/Df4Tk34q9Qh.jpg" alt="Reel: me after surviving this year" width="361" height="640" loading="lazy"></a></li>
+      </ul>
+      <a class="btn btn-ink" href="https://www.instagram.com/ranji.vlogs/" target="_blank" rel="noopener">Follow on Instagram</a>
+    </div>
+  </section>
+
+  <section class="section" id="collab">
+    <h2 class="giant wrap" lang="ta-Latn">Vaanga, pesalaam</h2>
+    <p class="giant-note wrap"><span lang="ta">வாங்க, பேசலாம்</span> is Tamil for “come, let’s talk”.</p>
+    <div class="collab-grid wrap">
+      <h3 class="serif-pair"><em>Ready to film?</em><span>Let’s work together</span></h3>
+      <div>
+        <p>I’m a UAE licensed creator and hold an advertiser permit. If you have a place, a plate or a product my audience would enjoy, send me a message and we’ll plan the video.</p>
+        <ul class="tags">
+          <li>Restaurants and cafés</li><li>Attractions and day trips</li><li>Events and movie promotions</li><li>Festive and home finds</li>
+        </ul>
+        <div class="collab-actions">
+          <a class="btn" href="https://ig.me/m/ranji.vlogs" target="_blank" rel="noopener">Message me on Instagram</a>
+          <a class="text-link label" href="https://www.youtube.com/@Ranji_vlogs007?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot label">
+  <span>© 2026 Ranji Vlogs. <span lang="ta">நன்றி</span>, thank you for watching.</span>
+  <ul>
+    <li><a href="https://www.youtube.com/@Ranji_vlogs007" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a href="https://www.instagram.com/ranji.vlogs/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="#top">Back to top</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Previous / Next move the Shorts strip by two cards.
+  const strip = document.getElementById('strip');
+  document.querySelectorAll('.strip-nav button').forEach(button => {
+    button.addEventListener('click', () => {
+      const card = strip.querySelector('li');
+      strip.scrollBy({ left: button.dataset.dir * (card.offsetWidth + 16) * 2 });
+    });
+  });
+</script>
+</body>
+</html>

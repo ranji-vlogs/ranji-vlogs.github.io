@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,300..700&family=Noto+Serif+Display:ital,wdth,wght@0,62.5..100,300..600;1,62.5..100,300..600&display=swap" rel="stylesheet">
+<!-- brush face for the name on the globe; text= fetches only these letters, so change it with the name -->
+<link href="https://fonts.googleapis.com/css2?family=Knewave&text=Ranji%20Vlogs&display=swap" rel="stylesheet">
 <style>
 /* ---------- tokens ---------- */
 :root {
@@ -38,7 +40,6 @@
   --t-title: clamp(2rem, 1.3rem + 2.4vw, 3rem);
   --t-statement: clamp(1.7rem, 1rem + 2.7vw, 3rem);
   --t-pair: clamp(2.5rem, 1.3rem + 3.8vw, 4.5rem);
-  --t-name: clamp(3.25rem, 1.6rem + 6.4vw, 6rem);
   --t-giant: clamp(3.25rem, 11.5vw, 10rem);
 
   --gutter: clamp(16px, 2.4vw, 32px);
@@ -75,13 +76,13 @@ ul { padding: 0; list-style: none; }
   line-height: 1.25;
 }
 /* every use of the display serif: condensed width, light at display sizes */
-.serif-pair, .giant, .hero h1, .hero-kicker, .statement em, .pass-code, .id-title, .pillar h3, .strip-more b, .papers figcaption {
+.serif-pair, .giant, .statement em, .pass-code, .id-title, .pillar h3, .strip-more b, .papers figcaption {
   font-family: var(--serif);
   font-stretch: 70%;
   font-weight: 400;
 }
 /* below giant sizes the hairlines need more weight to hold on 1x screens */
-.serif-pair, .hero-kicker, .id-title, .pillar h3, .papers figcaption { font-weight: 500; }
+.serif-pair, .id-title, .pillar h3, .papers figcaption { font-weight: 500; }
 .serif-pair { font-size: var(--t-pair); line-height: 1; letter-spacing: -.005em; }
 .serif-pair em { display: block; }
 .serif-pair span { display: block; text-transform: uppercase; }
@@ -134,32 +135,8 @@ ul { padding: 0; list-style: none; }
 .polaroid:has(figcaption)::after { content: none; }
 
 .tape { background: rgba(242, 163, 27, .84); filter: url(#rough); }
-.torn { filter: url(#torn); }
 
 .postmark { color: #27418F; font-family: var(--sans); font-weight: 600; }
-.postmark-red { color: #9E2420; }
-
-.stamp {
-  container-type: inline-size;
-  border: 5px dotted var(--jasmine);
-  background: var(--jasmine);
-  background-clip: padding-box;
-  padding: 5px;
-  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .35));
-}
-.stamp-face {
-  display: grid;
-  place-items: center;
-  gap: 2px;
-  height: 100%;
-  padding: 12% 6%;
-  background: var(--marigold);
-  color: var(--ink);
-  text-align: center;
-  line-height: 1.1;
-}
-.stamp-face b { font-size: 16.5cqw; font-stretch: 88%; font-weight: 600; }
-.stamp-face small { font-size: 8.5cqw; letter-spacing: .08em; text-transform: uppercase; }
 
 .pass {
   container-type: inline-size;
@@ -214,30 +191,142 @@ ul { padding: 0; list-style: none; }
   gap: clamp(20px, 3.2vh, 40px);
   padding: calc(var(--header-h) + 24px) var(--gutter) 48px;
   text-align: center;
-  perspective: 1200px;
-  perspective-origin: 50% 36%;
 }
-.collage {
+/* ---------- hero globe ---------- */
+/* The script turns the ball and stands each landmark on it. Without the script it is a still blue ball with the photo. */
+.globe {
   position: relative;
-  width: min(640px, 92vw, 74vh);
-  aspect-ratio: 10 / 7;
-  /* each piece sits at its own height (--z) above the desk; the script leans the whole stack */
-  transform-style: preserve-3d;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  --S: min(720px, 94vw, 74vh);
+  width: var(--S);
+  aspect-ratio: 1;
+  isolation: isolate;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
 }
-.collage > * { position: absolute; transform: translateZ(calc(var(--z, 0px) * var(--lift, 1))) rotate(var(--rot, 0deg)); }
-.c-rose { left: 3%; top: 13%; width: 50%; height: 66%; background: var(--rose); --rot: -8deg; }
-.c-leaf { right: 1%; top: 5%; width: 43%; height: 60%; background: var(--leaf); --rot: 9deg; --z: 12px; }
-.c-rose .postmark { position: absolute; left: 5%; top: 24%; width: 42%; transform: rotate(-9deg); }
-.c-leaf .postmark { position: absolute; right: 7%; top: 9%; width: 50%; transform: rotate(6deg); }
-.c-pass { left: -1%; top: 49%; width: 102%; --rot: -3deg; --z: 34px; }
-.c-polaroid { left: 29%; top: 0; width: 42%; --rot: 3deg; --z: 58px; }
-.c-tape { left: 42%; top: -3%; width: 17%; height: 6.5%; --rot: -5deg; --z: 62px; }
-.c-stamp { left: 9%; top: -2%; width: 19%; --rot: -9deg; --z: 84px; }
+.globe > *, .globe-art > * { position: absolute; pointer-events: none; }
+.globe-art { inset: 0; }
+/* the ball is 59.5% of the box across: the canvas is 70%, and the drawing leaves 15% of that for the glow */
+.globe-ball {
+  inset: 15%;
+  width: 70%;
+  height: 70%;
+  z-index: 2;
+  background: var(--air-blue);   /* a plain blue disc until the script draws the real ball, and if it never can */
+  clip-path: circle(42.5%);
+}
+.globe.live .globe-ball { background: none; clip-path: none; }
+.lm {
+  left: 50%;
+  bottom: 50%;
+  height: calc(var(--h) * 29.75%);
+  overflow: visible;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  fill: currentColor;
+  stroke: rgba(27, 9, 21, .6);
+  stroke-width: .9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.lm .d { fill: none; }
+.lm .k { fill: rgba(27, 9, 21, .72); stroke: none; }
+.lm .s { fill: rgba(27, 9, 21, .17); stroke: none; }   /* the side away from the sun */
+.orbit {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  fill: none;
+  stroke: var(--jasmine);
+  stroke-opacity: .5;
+  stroke-width: .7;
+  stroke-dasharray: 1.4 3.4;
+  stroke-linecap: round;
+}
+.orbit-front { z-index: 3; }
+.globe-photo {
+  left: 37.5%;
+  top: 26.8%;
+  width: 25%;
+  height: 25%;
+  z-index: 4;
+  overflow: hidden;
+  border-radius: 50%;
+  border: clamp(3px, .9vw, 6px) solid #FCFAF4;
+  background: #FCFAF4;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 16px 30px -8px rgba(0, 0, 0, .65);
+}
+.globe-photo img { width: 212%; max-width: none; margin: -6% 0 0 -69%; }
+.plane {
+  left: 50%;
+  top: 50%;
+  width: 7%;
+  margin: -3.5% 0 0 -3.5%;
+  z-index: 5;
+  fill: var(--jasmine);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .5));
+  opacity: 0;
+}
+/* the name sits across the ball like a sign: thick brush letters with a dark edge and a stepped side, and a ribbon under them */
+.globe-name { inset: 0; z-index: 6; }
+.globe-name > * { position: absolute; left: 50%; translate: -50% -50%; rotate: -5deg; margin: 0; white-space: nowrap; }
+.globe-title {
+  top: 56.5%;
+  font: 400 calc(var(--S) * .112) / 1 "Knewave", var(--sans);
+  letter-spacing: .01em;
+  color: #FCFAF4;
+  --e: #16235C;
+  text-shadow:
+    -.035em 0 0 var(--e), .035em 0 0 var(--e), 0 -.035em 0 var(--e), 0 .035em 0 var(--e),
+    -.026em -.026em 0 var(--e), .026em -.026em 0 var(--e), -.026em .026em 0 var(--e),
+    .03em .03em 0 var(--marigold), .045em .045em 0 var(--marigold), .06em .06em 0 var(--marigold),
+    .075em .075em 0 var(--air-red), .09em .09em 0 var(--air-red), .105em .105em 0 var(--air-red),
+    .12em .12em 0 var(--e), .135em .135em 0 var(--e), .15em .15em 0 var(--e),
+    .2em .28em .22em rgba(0, 0, 0, .5);
+}
+.globe-title span { display: inline-block; }
+.globe-ribbon {
+  top: 68%;
+  font-size: calc(var(--S) * .033);
+  font-weight: 600;
+  font-stretch: 88%;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #FCFAF4;
+  filter: drop-shadow(0 .5em .5em rgba(0, 0, 0, .45));
+}
+.globe-ribbon span { position: relative; display: block; padding: .62em 1.5em .46em; background: var(--air-red); }
+/* swallow-tail ends, tucked behind the band */
+.globe-ribbon::before, .globe-ribbon::after {
+  content: "";
+  position: absolute;
+  top: 28%;
+  width: 2.2em;
+  height: 100%;
+  background: #8E211C;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 34% 50%);
+}
+.globe-ribbon::before { left: -1.3em; }
+.globe-ribbon::after { right: -1.3em; scale: -1 1; }
+@media (hover: hover) and (pointer: fine) {
+  html.js .globe { cursor: grab; }
+  html.js .globe:active { cursor: grabbing; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .globe-ball, .orbit { animation: globe-in 1.1s cubic-bezier(.16, 1, .3, 1) backwards; }
+  .globe-photo { animation: globe-in .7s cubic-bezier(.16, 1, .3, 1) .85s backwards; }
+  /* each word swings up off the ball, then the ribbon unrolls */
+  .globe-title span { animation: word-up .8s cubic-bezier(.16, 1, .3, 1) 1.15s backwards; transform-origin: 50% 100%; }
+  .globe-title span + span { animation-delay: 1.3s; }
+  .globe-ribbon { animation: unroll .6s cubic-bezier(.16, 1, .3, 1) 1.7s backwards; }
+  @keyframes globe-in { from { opacity: 0; transform: scale(.5); } }
+  @keyframes word-up { from { opacity: 0; transform: perspective(500px) translateY(.5em) rotateX(-80deg) scale(.7); } }
+  @keyframes unroll { from { opacity: 0; clip-path: inset(0 50%); } to { clip-path: inset(-60% -12%); } }
+}
 
-.hero-kicker { font-size: var(--t-sub); line-height: 1.1; font-stretch: 84%; }
-.hero h1 { font-size: var(--t-name); line-height: .95; text-transform: uppercase; letter-spacing: -.005em; margin-top: .08em; }
-.hero-link { display: inline-block; margin-top: 1.4em; }
+.hero-link { display: inline-block; }
 
 /* ---------- statement ---------- */
 .statement {
@@ -576,10 +665,6 @@ html.js .flip-btn { display: inline-block; }
   .insta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .brand .label span { display: none; }
   .id-card dl { font-size: .8125rem; }
-  /* pieces nearer the camera render larger, so the collage needs more margin on a phone */
-  .collage { width: min(86vw, 74vh); }
-  .c-stamp { left: 1%; top: -7%; width: 27%; }
-  .stamp-face small { display: none; }
   .statement { line-height: 1.28; }
 }
 
@@ -587,23 +672,13 @@ html.js .flip-btn { display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .strip { scroll-behavior: smooth; }
-  /* page load: each piece of the collage drops from the camera onto the desk */
-  .collage > * {
-    animation: land .85s cubic-bezier(.16, 1, .3, 1) backwards;
-    animation-delay: calc(var(--d, 0) * 95ms + 120ms);
-  }
-  .hero-text { animation: rise .7s ease-out .95s both; }
-  @keyframes land {
-    from { opacity: 0; transform: translate3d(0, -30px, 420px) rotateX(-30deg) rotate(calc(var(--rot, 0deg) - 12deg)); }
-    to   { opacity: 1; transform: translate3d(0, 0, var(--z, 0px)) rotateX(0deg) rotate(var(--rot, 0deg)); }
-  }
+  .hero-link { animation: rise .7s ease-out 2.1s both; }
   @keyframes rise {
     from { opacity: 0; transform: translateY(14px); }
     to   { opacity: 1; transform: none; }
   }
 }
 /* html.motion is set by the script, and only when the visitor has not asked for less motion */
-html.motion .collage > * { will-change: transform; }
 /* papers drop onto the board the first time they scroll into view */
 html.motion .land:not(.in) { opacity: 0; }
 html.motion .land.in {
@@ -629,10 +704,6 @@ html.motion .fan a:hover, html.motion .fan a:focus-visible { transition-delay: 0
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <filter id="torn" x="-6%" y="-6%" width="112%" height="112%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="7" result="noise"/>
-    <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
   <filter id="rough" x="-6%" y="-20%" width="112%" height="140%">
     <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="3" result="noise"/>
     <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
@@ -656,43 +727,90 @@ html.motion .fan a:hover, html.motion .fan a:focus-visible { transition-delay: 0
 <main id="top">
 
   <section class="hero">
-    <div class="collage" aria-hidden="true">
-      <div class="c-rose torn" style="--d:0">
-        <svg class="postmark postmark-red" viewBox="0 0 120 120">
-          <defs><path id="arc-home" d="M17 60a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs>
-          <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="2"/>
-          <circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="1.2"/>
-          <text font-size="10.5" fill="currentColor"><textPath href="#arc-home" textLength="262" lengthAdjust="spacing">COIMBATORE • TAMIL NADU • INDIA •</textPath></text>
-          <text x="60" y="58" text-anchor="middle" font-size="13" fill="currentColor">641 001</text>
-          <path d="M36 68q6-5 12 0t12 0t12 0t12 0" fill="none" stroke="currentColor" stroke-width="1.4"/>
-          <path d="M36 75q6-5 12 0t12 0t12 0t12 0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <div class="globe">
+      <div class="globe-art" aria-hidden="true">
+        <svg class="orbit" viewBox="-100 -100 200 200"><path transform="rotate(-16)" d="M-90 0A90 48 0 0 1 90 0"/></svg>
+
+        <!-- Burj Khalifa -->
+        <svg class="lm" viewBox="0 0 30 120" data-at="6 0" style="--h:.68;color:#7FD0E6">
+          <path d="M15 0l1 22h1.5l.5 18h2l.5 18h2l.5 18h2l.5 18h2l.5 26h-27l.5-20h2l.5-16h2l.5-18h2l.5-18h2l.5-18H14z"/>
+          <path class="s" d="M15 0l1 22h1.5l.5 18h2l.5 18h2l.5 18h2l.5 18h2l.5 26H15z"/>
+          <path class="d" d="M15 22v98M10.5 48v72M19.5 40v80M6.5 84v36M23.5 76v44"/>
         </svg>
-      </div>
-      <div class="c-leaf torn" style="--d:1">
-        <svg class="postmark" viewBox="0 0 120 120">
-          <defs><path id="arc-now" d="M17 60a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs>
-          <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="2"/>
-          <circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="1.2"/>
-          <text font-size="10.5" fill="currentColor"><textPath href="#arc-now" textLength="262" lengthAdjust="spacing">DUBAI • UNITED ARAB EMIRATES •</textPath></text>
-          <text x="60" y="66" text-anchor="middle" font-size="19" fill="currentColor">DXB</text>
+        <!-- Sheikh Zayed Grand Mosque -->
+        <svg class="lm" viewBox="0 0 110 72" data-at="-8 45" style="--h:.4;color:#FCFAF4">
+          <path d="M41 46c-7-9 2-20 14-29c12 9 21 20 14 29zM19 46c-4-6 1-12 9-17c8 5 13 11 9 17zM73 46c-4-6 1-12 9-17c8 5 13 11 9 17z"/>
+          <path d="M8 72V46h94v26z"/>
+          <path d="M2 72V15l3-9l3 9v57zM102 72V15l3-9l3 9v57z"/>
+          <path class="s" style="fill:rgba(84,62,170,.24)" d="M55 17c12 9 21 20 14 29H55zM28 29c8 5 13 11 9 17h-9zM82 29c8 5 13 11 9 17h-9zM55 46h47v26H55zM5 6l3 9v57H5zM105 6l3 9v57h-3z"/>
+          <path class="k" d="M15 72V60a4 4 0 0 1 8 0v12zM29 72V60a4 4 0 0 1 8 0v12zM49 72V58a6 6 0 0 1 12 0v14zM73 72V60a4 4 0 0 1 8 0v12zM87 72V60a4 4 0 0 1 8 0v12z"/>
+          <path class="d" d="M1 30h8M1 45h8M101 30h8M101 45h8"/>
+          <path class="d" style="stroke:var(--marigold);stroke-width:1.6" d="M55 17v-7M28 29v-5M82 29v-5M5 6V1M105 6V1"/>
         </svg>
+        <!-- Gopuram -->
+        <svg class="lm" viewBox="0 0 60 110" data-at="4 90" style="--h:.6;color:#F27BA0">
+          <path style="color:var(--kraft)" d="M6 110V88h48v22z"/>
+          <path d="M9 88l3-14h36l3 14z"/>
+          <path style="color:#F2A31B" d="M13 74l3-13h28l3 13z"/>
+          <path style="color:#3FC1B0" d="M17 61l3-12h20l3 12z"/>
+          <path d="M21 49l2.5-11h13L39 49z"/>
+          <path style="color:#F2A31B" d="M21 38c-4-3-3-8-1-10c1 2 2 3 4 3c2-5 10-5 12 0c2 0 3-1 4-3c2 2 3 7-1 10z"/>
+          <path class="s" d="M30 38h6.5L39 49h1l3 12h1l3 13h1l3 14h3v22H30z"/>
+          <path class="d" d="M26 28v-5M30 27v-6M34 28v-5"/>
+          <path class="d" stroke-dasharray="1.6 2.2" d="M14 81h32M18 67.5h24M22 55h16M25 43.5h10"/>
+          <path class="k" d="M26 110V98a4 4 0 0 1 8 0v12z"/>
+        </svg>
+        <!-- Museum of the Future -->
+        <svg class="lm" viewBox="0 0 72 60" data-at="-10 135" style="--h:.4;color:#B9A6F2">
+          <path style="color:#8FCB6B" d="M1 60q35-24 70 0z"/>
+          <g transform="rotate(-12 36 27)">
+            <path fill-rule="evenodd" d="M6 27a30 20 0 1 0 60 0a30 20 0 1 0-60 0zM24 25a13 8 0 1 0 26 0a13 8 0 1 0-26 0z"/>
+            <path class="s" d="M66 27a30 20 0 0 1-60 0c3 9 16 14 30 14s27-5 30-14z"/>
+            <path class="d" d="M11 24q3-4 6 0t5 0M51 31q3-4 6 0t5 0M17 36q3 3 6 0M49 17q3 3 6 0M30 41q3-3 6 0t6 0M31 11q3 3 6 0"/>
+          </g>
+        </svg>
+        <!-- Burj Al Arab -->
+        <svg class="lm" viewBox="0 0 46 100" data-at="8 180" style="--h:.62;color:#FCFAF4">
+          <path d="M13 100V0h2v12c15 10 27 43 27 88zM3 24h10v3H3z"/>
+          <path style="color:#5FB0F0" d="M15 12c15 10 27 43 27 88h-5c0-43-10-73-22-83z"/>
+          <path class="d" d="M15 32h12M15 50h20M15 68h25M15 86h26.5"/>
+        </svg>
+        <!-- Charminar -->
+        <svg class="lm" viewBox="0 0 70 100" data-at="-6 225" style="--h:.56;color:#F0845C">
+          <path d="M21 38V20c-1-4 1-6 2.5-8c1.5 2 3.5 4 2.5 8v18zM44 38V20c-1-4 1-6 2.5-8c1.5 2 3.5 4 2.5 8v18z"/>
+          <path d="M13 100V37h44v63z"/>
+          <path d="M6 100V20c-2-6 1-10 4-14c3 4 6 8 4 14v80zM56 100V20c-2-6 1-10 4-14c3 4 6 8 4 14v80z"/>
+          <path class="s" d="M35 37h22v63H35zM60 6c3 4 6 8 4 14v80h-4zM10 6c3 4 6 8 4 14v80h-4zM46.5 12c1.5 2 3.5 4 2.5 8v17h-2.5z"/>
+          <path class="k" d="M24 100V70c0-16 22-16 22 0v30z"/>
+          <path class="d" d="M10 6V1M60 6V1M4.5 37h11M4.5 58h11M54.5 37h11M54.5 58h11M14 45h42M20 45v-8M27.5 45v-8M35 45v-8M42.5 45v-8M50 45v-8"/>
+          <circle class="d" cx="35" cy="52" r="3"/>
+        </svg>
+        <!-- Dubai Frame -->
+        <svg class="lm" viewBox="0 0 44 100" data-at="2 270" style="--h:.56;color:#F7B92B">
+          <path fill-rule="evenodd" d="M5 0h34v97H5zM12.5 9.5v87.5h19V9.5z"/>
+          <path class="s" d="M31.5 9.5H39V97h-7.5zM5 0h34v9.5l-7.5 0h-19z" style="fill:rgba(160,60,0,.3)"/>
+          <path class="d" d="M8.5 4.5h27V97M8.5 4.5V97"/>
+          <path d="M1 97h42v3H1z"/>
+        </svg>
+        <!-- Seychelles palm -->
+        <svg class="lm" viewBox="0 0 64 100" data-at="-12 315" style="--h:.56;color:#5CBF62">
+          <path style="color:#C98A4B" d="M29 100c-1-22 0-42 5-60l4 1c-5 18-5 38-3 59zM16 100q16-9 32 0z"/>
+          <path d="M35 40c-10-9-22-8-31-1c10-2 20 0 31 5zM35 40C26 25 15 21 5 23c10 3 19 8 29 19zM35 40c2-15 10-23 21-26c-7 7-12 15-19 28zM35 40c11-8 20-7 27 1c-9-3-17-2-27 3zM35 40c-3-14 0-24 7-32c-1 10-2 20-4 32z"/>
+          <path class="s" d="M35 40c11-8 20-7 27 1c-9-3-17-2-27 3zM35 40c2-15 10-23 21-26c-7 7-12 15-19 28z"/>
+          <circle style="color:#C98A4B" cx="33" cy="44" r="2.6"/><circle style="color:#C98A4B" cx="38.5" cy="45" r="2.6"/>
+        </svg>
+
+        <canvas class="globe-ball"></canvas>
+        <svg class="orbit orbit-front" viewBox="-100 -100 200 200"><path transform="rotate(-16)" d="M-90 0A90 48 0 0 0 90 0"/></svg>
+        <div class="globe-photo"><img src="assets/ranjitha.jpg" alt="" width="720" height="720" fetchpriority="high" draggable="false"></div>
+        <svg class="plane" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
       </div>
-      <div class="pass c-pass" style="--d:2">
-        <div class="pass-end"><span class="pass-k">From</span><b class="pass-code">CJB</b><span class="pass-city">Coimbatore</span></div>
-        <div class="pass-mid"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
-        <div class="pass-end pass-to"><span class="pass-k">To</span><b class="pass-code">DXB</b><span class="pass-city">Dubai</span></div>
+      <div class="globe-name">
+        <h1 class="globe-title"><span>Ranji</span> <span>Vlogs</span></h1>
+        <p class="globe-ribbon"><span>Travel, food &amp; motherhood</span></p>
       </div>
-      <div class="polaroid c-polaroid" style="--d:4">
-        <img src="assets/ranjitha.jpg" alt="" width="720" height="720" fetchpriority="high">
-      </div>
-      <div class="stamp c-stamp" style="--d:6"><div class="stamp-face"><b lang="ta">வணக்கம்</b><small>Vanakkam</small></div></div>
-      <div class="tape c-tape" style="--d:7"></div>
     </div>
-    <div class="hero-text">
-      <p class="hero-kicker">Travel, food &amp; motherhood</p>
-      <h1>Ranji Vlogs</h1>
-      <a class="hero-link text-link label" href="#vlogs">Watch the vlogs</a>
-    </div>
+    <a class="hero-link text-link label" href="#vlogs">Watch the vlogs</a>
   </section>
 
   <section class="section wrap">
@@ -945,26 +1063,207 @@ html.motion .fan a:hover, html.motion .fan a:focus-visible { transition-delay: 0
     (flipped ? idBack : idFront).querySelector('.flip-btn').focus({ preventScroll: true });
   });
 
-  // Everything below is 3D motion. Skip all of it for visitors who ask for less.
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
+  const hero = document.querySelector('.hero');
+  let aimX = 0, aimY = 0;   // where the pointer is over the hero, -1 to 1 each way
+
+  // ---------- hero globe ----------
+  // One turn matrix per frame drives everything: the shader paints the ball with it, and the landmarks and the plane
+  // are placed with it, so the whole thing moves as one object.
+  const globe = document.querySelector('.globe');
+  const ball = globe.querySelector('canvas');
+  const photo = globe.querySelector('.globe-photo');
+  const plane = globe.querySelector('.plane');
+  const sign = globe.querySelector('.globe-name');
+  const marks = [...globe.querySelectorAll('.lm')].map(el => {
+    const [lat, lon] = el.dataset.at.split(' ').map(degrees => degrees * Math.PI / 180);
+    return { el, at: [Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)] };
+  });
+  const TILT = .2;     // lean of the axis, radians
+  const CRUISE = .14;   // idle turn, radians a second: one turn in about 45 s
+  let spin = 2.2, speed = still ? 0 : 3.4, leanX = 0, leanY = 0, size = 0, born = 0, lastY = scrollY, held = false;
+
+  // The ball: one triangle covers the canvas and the fragment shader draws a lit sphere from a small land map.
+  let paint = () => {};
+  const gl = ball.getContext('webgl', { antialias: false });
+  if (gl) {
+    const compile = (type, source) => {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      return shader;
+    };
+    const program = gl.createProgram();
+    gl.attachShader(program, compile(gl.VERTEX_SHADER, 'attribute vec2 a; varying vec2 p; void main() { p = a; gl_Position = vec4(a, 0., 1.); }'));
+    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, `
+      #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+      #else
+      precision mediump float;
+      #endif
+      uniform sampler2D land;
+      uniform mat3 turn;   // camera space to globe space
+      uniform float px;    // one device pixel, in ball radii
+      varying vec2 p;
+      const float PI = 3.14159265;
+      const vec3 SUN = vec3(-.45, .56, .7);
+      const vec3 AIR = vec3(.45, .62, 1.);
+      void main() {
+        vec2 q = p / .85;
+        float d = length(q);
+        // glow just outside the rim, stronger on the lit side
+        float halo = d > 1. ? exp((1. - d) * 15.) * mix(.16, .5, smoothstep(-.7, .7, dot(q / d, SUN.xy))) : 0.;
+        vec4 color = vec4(AIR * halo, halo);
+        if (d < 1.) {
+          vec3 n = vec3(q, sqrt(1. - d * d));
+          vec3 g = turn * n;
+          float lon = atan(g.x, g.z), lat = asin(clamp(g.y, -1., 1.));
+          vec2 uv = vec2(lon / (2. * PI) + .5, .5 - lat / PI);
+          float t = texture2D(land, uv).r;
+          float isLand = smoothstep(.44, .56, t);
+          // cut-paper look: the land throws a shadow on the sea, down and to the right
+          float shadow = smoothstep(.3, .7, texture2D(land, uv - vec2(.005, .007)).r);
+          vec3 sea = vec3(.165, .30, .66) * (1. - .3 * shadow);
+          vec2 grid = abs(fract(vec2(lon, lat) * (6. / PI) + .5) - .5) * vec2(cos(lat), 1.);
+          sea += .09 * (1. - smoothstep(.008, .02, min(grid.x, grid.y)));   // a line every 30 degrees
+          vec3 ground = mix(vec3(.80, .60, .30), vec3(.98, .87, .58), smoothstep(.56, .82, t));   // sand, darker at the shore
+          vec3 c = mix(sea, ground, isLand);
+          float lit = dot(n, SUN);
+          c *= mix(.36, 1.04, smoothstep(-.5, .8, lit));
+          c += pow(max(dot(n, normalize(SUN + vec3(0., 0., 1.))), 0.), 40.) * .2 * (1. - isLand);
+          c = mix(c, AIR, pow(1. - n.z, 3.) * .5 * smoothstep(-.9, .5, lit));
+          color = mix(color, vec4(c, 1.), 1. - smoothstep(1. - 2.5 * px, 1., d));
+        }
+        gl_FragColor = color;
+      }`));
+    gl.linkProgram(program);
+    if (gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      gl.useProgram(program);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const corner = gl.getAttribLocation(program, 'a');
+      gl.enableVertexAttribArray(corner);
+      gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
+      const turn = gl.getUniformLocation(program, 'turn');
+      const px = gl.getUniformLocation(program, 'px');
+      const map = new Image();
+      map.onload = () => {
+        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, map);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        paint = m => {
+          gl.viewport(0, 0, ball.width, ball.height);
+          gl.uniform1f(px, 2.35 / ball.width);
+          gl.uniformMatrix3fv(turn, false, m);   // m is row-major, so the shader reads its transpose: the way back to globe space
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        };
+        globe.classList.add('live');
+        if (still) pose(performance.now());
+      };
+      map.src = 'assets/land.png';
+      ball.addEventListener('webglcontextlost', () => globe.classList.remove('live'));
+    }
+  }
+
+  function pose(now) {
+    born ||= now;
+    const age = still ? 9 : (now - born) / 1000;
+    const a = .25 + .8 * (1 - (1 - clamp(age / 1.8)) ** 3) - clamp(scrollY / (hero.offsetHeight * .7)) * .55 + leanY * .15, b = -TILT, c = spin + leanX * .35;
+    const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), cc = Math.cos(c), sc = Math.sin(c);
+    // globe space to camera space: turn about the axis, lean the axis, then pitch toward the camera
+    const m = [cb * cc, -sb, cb * sc,
+      ca * sb * cc + sa * sc, ca * cb, ca * sb * sc - sa * cc,
+      sa * sb * cc - ca * sc, sa * cb, sa * sb * sc + ca * cc];
+    paint(m);
+    const radius = size * .2975;
+    marks.forEach(({ el, at }, i) => {
+      const x = m[0] * at[0] + m[1] * at[1] + m[2] * at[2];
+      const y = m[3] * at[0] + m[4] * at[1] + m[5] * at[2];
+      const z = m[6] * at[0] + m[7] * at[1] + m[8] * at[2];
+      const stand = Math.hypot(x, y);   // 1 on the rim; 0 when it points straight at the camera, where the photo covers it
+      const grow = 1 - (1 - clamp((age - .55 - i * .08) / .6)) ** 3;   // each one rises in turn as the page opens
+      el.style.zIndex = z > 0 ? 3 : 1;
+      el.style.opacity = clamp((stand - .4) / .15);
+      el.style.transform = `translate(-50%) translate(${(x * radius * .96).toFixed(1)}px, ${(-y * radius * .96).toFixed(1)}px) rotate(${Math.atan2(x, y).toFixed(3)}rad) scale(${grow.toFixed(3)}, ${(grow * stand).toFixed(3)})`;
+    });
+    // The plane follows the dashed route in the SVG (an ellipse 90 by 48, turned 16 degrees), behind the ball for the far half.
+    const f = still ? 2.2 : now / 1000 * .42;
+    const unit = size / 200, cos = Math.cos(f), sin = Math.sin(f);
+    const along = (u, v) => [(u * .961 + v * .276) * unit, (v * .961 - u * .276) * unit];
+    const [px, py] = along(90 * cos, 48 * sin);
+    const [dx, dy] = along(-90 * sin, 48 * cos);
+    plane.style.zIndex = sin > 0 ? 5 : 1;
+    plane.style.opacity = clamp(age - 1.2);
+    plane.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) rotate(${Math.atan2(dx, -dy).toFixed(3)}rad) scale(${(1 + .22 * sin).toFixed(3)})`;
+    photo.style.translate = `${(leanX * 6).toFixed(1)}px ${(leanY * 6).toFixed(1)}px`;
+    sign.style.transform = `perspective(900px) translate(${(leanX * 14).toFixed(1)}px, ${(leanY * 12).toFixed(1)}px) rotateY(${(leanX * 12).toFixed(1)}deg) rotateX(${(leanY * -9).toFixed(1)}deg)`;
+  }
+  const measure = () => {
+    size = globe.clientWidth;
+    ball.width = ball.height = Math.round(size * .7 * Math.min(devicePixelRatio, 2));
+    if (still) pose(performance.now());
+  };
+  addEventListener('resize', measure);
+  measure();
+
+  if (!still) {
+    let last = 0, raf = 0, seen = false;
+    const loop = now => {
+      const dt = Math.min(.05, (now - last) / 1000);
+      last = now;
+      if (!held) {
+        speed += (CRUISE - speed) * dt * 1.6;
+        spin += speed * dt;
+      }
+      spin += (scrollY - lastY) * .003;   // scrolling rolls the globe
+      lastY = scrollY;
+      leanX += (aimX - leanX) * .1;
+      leanY += (aimY - leanY) * .1;
+      pose(now);
+      if (seen) raf = requestAnimationFrame(loop);
+    };
+    // turn only while the globe is on screen
+    new IntersectionObserver(([entry]) => {
+      seen = entry.isIntersecting;
+      cancelAnimationFrame(raf);
+      if (seen) {
+        last = performance.now();
+        raf = requestAnimationFrame(loop);
+      }
+    }).observe(globe);
+
+    // drag sideways to spin it; letting go keeps the throw and eases back to the idle turn
+    let grabX = 0;
+    globe.addEventListener('pointerdown', event => {
+      if (event.button) return;   // left button, finger or pen only
+      held = true;
+      grabX = event.clientX;
+      globe.setPointerCapture(event.pointerId);
+    });
+    globe.addEventListener('pointermove', event => {
+      if (!held) return;
+      const step = (event.clientX - grabX) / (size * .2975);
+      grabX = event.clientX;
+      spin += step;
+      speed = clamp(step * 60, -7, 7);
+    });
+    const drop = () => { held = false; };
+    globe.addEventListener('pointerup', drop);
+    globe.addEventListener('pointercancel', drop);
+  }
+
+  // Everything below is scroll and pointer motion. Skip all of it for visitors who ask for less.
+  if (!still) {
     root.classList.add('motion');
-    const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
-    const hero = document.querySelector('.hero');
-    const collage = hero.querySelector('.collage');
     const risers = document.querySelectorAll('.rise');
     const pillars = [...document.querySelectorAll('.pillar')];
     const stripCards = [...strip.children];
-    let aimX = 0, aimY = 0, leanX = 0, leanY = 0, queued = false;
+    let queued = false;
 
     function frame() {
       queued = false;
-      // Hero: the collage lays back and its layers pull apart as it scrolls away, and it leans toward the pointer.
-      const away = clamp(scrollY / (hero.offsetHeight * .55));
-      leanX += (aimX - leanX) * .12;
-      leanY += (aimY - leanY) * .12;
-      collage.style.setProperty('--rx', `${(away * 32 - leanY * 9).toFixed(2)}deg`);
-      collage.style.setProperty('--ry', `${(leanX * 12).toFixed(2)}deg`);
-      collage.style.setProperty('--lift', (1 + away * 1.2).toFixed(3));
       // Giant headings stand up off the desk as they come into view.
       for (const el of risers) {
         el.style.setProperty('--p', clamp((innerHeight - el.getBoundingClientRect().top) / (innerHeight * .5)).toFixed(3));
@@ -976,7 +1275,6 @@ html.motion .fan a:hover, html.motion .fan a:focus-visible { transition-delay: 0
         const covered = el.getBoundingClientRect().top + el.offsetHeight - next.getBoundingClientRect().top;
         el.style.setProperty('--cover', clamp(covered / el.offsetHeight).toFixed(3));
       });
-      if (Math.abs(aimX - leanX) + Math.abs(aimY - leanY) > .002) queue();
     }
     function queue() {
       if (queued) return;
@@ -1004,9 +1302,8 @@ html.motion .fan a:hover, html.motion .fan a:focus-visible { transition-delay: 0
       hero.addEventListener('pointermove', event => {
         aimX = event.clientX / innerWidth * 2 - 1;
         aimY = event.clientY / innerHeight * 2 - 1;
-        queue();
       });
-      hero.addEventListener('pointerleave', () => { aimX = aimY = 0; queue(); });
+      hero.addEventListener('pointerleave', () => { aimX = aimY = 0; });
       // Instagram covers tip toward the pointer.
       document.querySelectorAll('.insta-grid a').forEach(tile => {
         tile.addEventListener('pointermove', event => {
